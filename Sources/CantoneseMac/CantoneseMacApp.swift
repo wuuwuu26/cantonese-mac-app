@@ -1,10 +1,55 @@
 import SwiftUI
+import CantoneseCore
 
 @main
 struct CantoneseMacApp: App {
     var body: some Scene {
         WindowGroup {
-            Text("CantoneseMac")
+            RootView()
         }
+        Settings {
+            SettingsView()
+        }
+    }
+}
+
+/// The five-tab root interface: 词卡 / 测验 / 场景 / AI 伴学 / 统计.
+@MainActor
+private struct RootView: View {
+    /// `LearnViewModel` builds a persistent container with an in-memory
+    /// fallback. Reusing its context for the environment means the stats
+    /// screen's `@Query` observes the very same store the word card / quiz
+    /// write to — and no launch-time failure can crash the app.
+    @StateObject private var viewModel = LearnViewModel()
+
+    var body: some View {
+        TabView {
+            WordCardView(viewModel: viewModel)
+                .tabItem {
+                    Label("词卡", systemImage: "rectangle.on.rectangle")
+                }
+
+            QuizView(viewModel: viewModel)
+                .tabItem {
+                    Label("测验", systemImage: "checkmark.circle")
+                }
+
+            ScenariosView()
+                .tabItem {
+                    Label("场景", systemImage: "bubble.left.and.bubble.right")
+                }
+
+            AITutorView()
+                .tabItem {
+                    Label("AI 伴学", systemImage: "sparkles")
+                }
+
+            StatsView()
+                .tabItem {
+                    Label("统计", systemImage: "chart.bar")
+                }
+        }
+        .modelContext(viewModel.modelContext)
+        .frame(minWidth: 760, minHeight: 520)
     }
 }
