@@ -77,9 +77,9 @@ struct WordCardView: View {
                 }
 
                 HStack(spacing: 16) {
-                    Button("不认识") { viewModel.markCurrent(mastery: 0); viewModel.next() }
-                    Button("模糊") { viewModel.markCurrent(mastery: 1); viewModel.next() }
-                    Button("认识") { viewModel.markCurrent(mastery: 2); viewModel.next() }
+                    Button("不认识") { clearExplanation(); viewModel.markCurrent(mastery: 0); viewModel.next() }
+                    Button("模糊") { clearExplanation(); viewModel.markCurrent(mastery: 1); viewModel.next() }
+                    Button("认识") { clearExplanation(); viewModel.markCurrent(mastery: 2); viewModel.next() }
                 }
                 .buttonStyle(.borderedProminent)
             } else {
@@ -95,13 +95,32 @@ struct WordCardView: View {
         viewModel.toggleJyutping()
     }
 
+    /// Clears any AI explanation/message so the next card starts clean.
+    private func clearExplanation() {
+        explanation = nil
+        aiMessage = nil
+    }
+
     @MainActor
     private func requestExplanation(for word: String) async {
         aiMessage = "AI 讲解生成中…"
         explanation = nil
+        // Honor the user's saved AI settings, mirroring AITutorView.perform.
+        let config = AIConfigStore.load()
+        // Extract Sendable values before crossing into the detached task.
+        let baseURL = config.baseURL
+        let apiKey = config.apiKey
+        let model = config.model
+
         // AITutor is not Sendable; build and use it inside a detached task so
         // no main-actor-isolated state is sent across the boundary.
-        let result = await Task.detached { await AITutor().explain(word: word) }.value
+        let result = await Task.detached {
+            await AITutor(config: AIConfig(
+                baseURL: baseURL,
+                apiKey: apiKey,
+                model: model
+            )).explain(word: word)
+        }.value
         switch result {
         case .success(let text):
             explanation = text

@@ -99,7 +99,10 @@ struct QuizView: View {
                 result.append(candidate)
             }
         }
-        return Array(result.prefix(optionCount))
+        let assembled = Array(result.prefix(optionCount))
+        // Shuffle so the correct meaning lands at a random position; callers
+        // match by value, so reordering never breaks answer checking.
+        return assembled.shuffled()
     }
 }
 

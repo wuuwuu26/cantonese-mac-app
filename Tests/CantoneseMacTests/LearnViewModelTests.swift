@@ -84,6 +84,21 @@ import CantoneseMac
         #expect(fetched.first?.mastery == 1)
     }
 
+    @Test func markCurrentUpsertsOnRepeatedCalls() throws {
+        let context = inMemoryContext()
+        let words = sampleWords()
+        let viewModel = LearnViewModel(words: words, modelContext: context)
+
+        viewModel.markCurrent(mastery: 0)
+        viewModel.markCurrent(mastery: 2)
+
+        let fetched = try context.fetch(FetchDescriptor<WordProgress>())
+        #expect(fetched.count == 1)
+        #expect(fetched.first?.wordID == words[0].id)
+        #expect(fetched.first?.reviewCount == 2)
+        #expect(fetched.first?.mastery == 2)
+    }
+
     @Test func engineIsBuiltFromWords() {
         let viewModel = LearnViewModel(words: sampleWords(), modelContext: inMemoryContext())
         #expect(viewModel.engine.jyutping(for: "你好") == "nei5 hou2")
