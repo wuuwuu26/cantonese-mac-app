@@ -1,0 +1,76 @@
+[
+  {
+    "id": "s001",
+    "title": "茶餐廳",
+    "imageName": "cafe",
+    "lines": [
+      {
+        "id": "s001-l1",
+        "speaker": "侍應",
+        "text": "早晨！想食啲咩？",
+        "jyutping": "zou2 san4! soeng2 sik6 di1 me2?"
+      },
+      {
+        "id": "s001-l2",
+        "speaker": "客人",
+        "text": "唔該，要杯奶茶同一個蛋撻。",
+        "jyutping": "m4 goi1, jiu3 bui1 naai5 caa4 jung4 jat1 go3 daan6 taat3."
+      },
+      {
+        "id": "s001-l3",
+        "speaker": "侍應",
+        "text": "好，仲要啲嘢飲無？",
+        "jyutping": "hou2, zung6 jiu3 di1 je5 jam2 mou4?"
+      },
+      {
+        "id": "s001-l4",
+        "speaker": "客人",
+        "text": "唔使啦，唔該。幾多錢？",
+        "jyutping": "m4 sai2 laa1, m4 goi1. gei2 do1 cin4?"
+      },
+      {
+        "id": "s001-l5",
+        "speaker": "侍應",
+        "text": "一共二十八蚊。多謝！",
+        "jyutping": "jat1 gung6 ji6 sap6 baat3 man1. do1 ze6!"
+      }
+    ]
+  },
+  {
+    "id": "s002",
+    "title": "搭地鐵",
+    "imageName": "metro",
+    "lines": [
+      {
+        "id": "s002-l1",
+        "speaker": "乘客",
+        "text": "唔該，去尖沙咀喺邊度落車？",
+        "jyutping": "m4 goi1, heoi3 zim1 saa1 zeoi2 hai2 bin1 dou6 lok6 ce1?"
+      },
+      {
+        "id": "s002-l2",
+        "speaker": "站務員",
+        "text": "坐荃灣線，過三個月台就到。",
+        "jyutping": "co5 cyun4 waan1 sin3, gwo3 saam1 go3 toi4 paai4 zau6 dou3."
+      },
+      {
+        "id": "s002-l3",
+        "speaker": "乘客",
+        "text": "八達通喺邊度買？",
+        "jyutping": "baat3 daat6 tung1 hai2 bin1 dou6 maai5?"
+      },
+      {
+        "id": "s002-l4",
+        "speaker": "站務員",
+        "text": "前面嘅客服中心可以買到。",
+        "jyutping": "cin4 min6 ge3 haak6 fu6 zung1 sam1 ho2 ji5 maai5 dou2."
+      },
+      {
+        "id": "s002-l5",
+        "speaker": "乘客",
+        "text": "唔該晒！",
+        "jyutping": "m4 goi1 saai3!"
+      }
+    ]
+  }
+]

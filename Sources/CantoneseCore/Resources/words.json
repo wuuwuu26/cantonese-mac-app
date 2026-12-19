@@ -1,0 +1,242 @@
+[
+  {
+    "id": "w001",
+    "word": "你好",
+    "jyutping": "nei5 hou2",
+    "meaning": "hello",
+    "example": "你好嗎？",
+    "category": "Greetings"
+  },
+  {
+    "id": "w002",
+    "word": "再見",
+    "jyutping": "zoi3 gin3",
+    "meaning": "goodbye",
+    "example": "再見，明天見。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w003",
+    "word": "早晨",
+    "jyutping": "zou2 san4",
+    "meaning": "good morning",
+    "example": "早晨！今日天氣唔錯。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w004",
+    "word": "多謝",
+    "jyutping": "do1 ze6",
+    "meaning": "thank you",
+    "example": "多謝你嘅幫忙。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w005",
+    "word": "唔該",
+    "jyutping": "m4 goi1",
+    "meaning": "thanks / please",
+    "example": "唔該，麻煩你。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w006",
+    "word": "對不起",
+    "jyutping": "deoi3 bat1 hei2",
+    "meaning": "sorry",
+    "example": "對不起，我遲到咗。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w007",
+    "word": "係",
+    "jyutping": "hai6",
+    "meaning": "yes / to be",
+    "example": "係，我同意。",
+    "category": "Basics"
+  },
+  {
+    "id": "w008",
+    "word": "唔",
+    "jyutping": "m4",
+    "meaning": "no / not",
+    "example": "唔，我唔想去。",
+    "category": "Basics"
+  },
+  {
+    "id": "w009",
+    "word": "我",
+    "jyutping": "ngo5",
+    "meaning": "I / me",
+    "example": "我係學生。",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w010",
+    "word": "你",
+    "jyutping": "nei5",
+    "meaning": "you",
+    "example": "你叫咩名？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w011",
+    "word": "佢",
+    "jyutping": "keoi5",
+    "meaning": "he / she / it",
+    "example": "佢係我朋友。",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w012",
+    "word": "食",
+    "jyutping": "sik6",
+    "meaning": "to eat",
+    "example": "我食緊飯。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w013",
+    "word": "飲",
+    "jyutping": "jam2",
+    "meaning": "to drink",
+    "example": "飲杯茶啦。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w014",
+    "word": "行",
+    "jyutping": "haang4",
+    "meaning": "to walk",
+    "example": "我哋行路去。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w015",
+    "word": "坐",
+    "jyutping": "co5",
+    "meaning": "to sit",
+    "example": "坐低啦。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w016",
+    "word": "睇",
+    "jyutping": "tai2",
+    "meaning": "to look / to watch",
+    "example": "睇下呢個。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w017",
+    "word": "聽",
+    "jyutping": "ting1",
+    "meaning": "to listen",
+    "example": "聽我講。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w018",
+    "word": "講",
+    "jyutping": "gong2",
+    "meaning": "to speak",
+    "example": "講廣東話。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w019",
+    "word": "買",
+    "jyutping": "maai5",
+    "meaning": "to buy",
+    "example": "買杯咖啡。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w020",
+    "word": "賣",
+    "jyutping": "maai6",
+    "meaning": "to sell",
+    "example": "賣報紙。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w021",
+    "word": "水",
+    "jyutping": "seoi2",
+    "meaning": "water",
+    "example": "飲杯水。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w022",
+    "word": "茶",
+    "jyutping": "caa4",
+    "meaning": "tea",
+    "example": "飲杯茶。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w023",
+    "word": "飯",
+    "jyutping": "faan6",
+    "meaning": "rice / meal",
+    "example": "食飯未？",
+    "category": "Nouns"
+  },
+  {
+    "id": "w024",
+    "word": "錢",
+    "jyutping": "cin4",
+    "meaning": "money",
+    "example": "幾多錢？",
+    "category": "Nouns"
+  },
+  {
+    "id": "w025",
+    "word": "時間",
+    "jyutping": "si4 gaan3",
+    "meaning": "time",
+    "example": "而家咩時間？",
+    "category": "Nouns"
+  },
+  {
+    "id": "w026",
+    "word": "今日",
+    "jyutping": "gam1 jat6",
+    "meaning": "today",
+    "example": "今日禮拜幾？",
+    "category": "Time"
+  },
+  {
+    "id": "w027",
+    "word": "明天",
+    "jyutping": "ming4 tin1",
+    "meaning": "tomorrow",
+    "example": "明天見。",
+    "category": "Time"
+  },
+  {
+    "id": "w028",
+    "word": "而家",
+    "jyutping": "ji4 gaa1",
+    "meaning": "now",
+    "example": "而家出發。",
+    "category": "Time"
+  },
+  {
+    "id": "w029",
+    "word": "朋友",
+    "jyutping": "pang4 jau5",
+    "meaning": "friend",
+    "example": "佢係我朋友。",
+    "category": "People"
+  },
+  {
+    "id": "w030",
+    "word": "學生",
+    "jyutping": "hok6 saang1",
+    "meaning": "student",
+    "example": "我係學生。",
+    "category": "People"
+  }
+]
