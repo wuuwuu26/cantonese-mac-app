@@ -8,16 +8,9 @@ import CantoneseCore
 struct QuizView: View {
     @ObservedObject var viewModel: LearnViewModel
 
-    @State private var selectedIndex: Int?
-    @State private var feedback: String?
-
-    private let optionCount = 4
-
     var body: some View {
         VStack(spacing: 20) {
             if let word = viewModel.currentWord {
-                let options = Self.options(for: word, in: viewModel.words)
-
                 Text("呢个词系咩意思？")
                     .font(.headline)
 
@@ -30,30 +23,16 @@ struct QuizView: View {
                         .foregroundColor(.secondary)
                 }
 
-                ForEach(0..<optionCount, id: \.self) { index in
-                    Button {
-                        answer(index, options: options, word: word)
-                    } label: {
-                        Text(options[index])
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                    .disabled(selectedIndex != nil)
-                    .foregroundColor(feedbackColor(for: index, options: options, word: word))
-                }
-
-                if let feedback {
-                    Text(feedback)
-                        .font(.headline)
-                }
-
-                Button("下一题") {
-                    selectedIndex = nil
-                    feedback = nil
-                    viewModel.next()
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(selectedIndex == nil)
+                QuizOptionsView(
+                    word: word,
+                    words: viewModel.words,
+                    viewModel: viewModel
+                )
+                // A new identity per word makes SwiftUI create a fresh child
+                // (and a fresh shuffle). Re-renders for the SAME word (e.g.
+                // selectedIndex/feedback changes or a Jyutping toggle) keep the
+                // identity, so the @State options ordering is preserved.
+                .id(word.id)
             } else {
                 Text("词库为空")
                     .foregroundColor(.secondary)
@@ -62,8 +41,59 @@ struct QuizView: View {
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
+}
 
-    private func answer(_ index: Int, options: [String], word: WordEntry) {
+/// The option buttons, answer feedback and next-word action for one word.
+///
+/// `options` is `@State` seeded once in `init`; because the parent keys this
+/// view by the word's `id`, it is seeded exactly once per word. Mutating
+/// `selectedIndex`/`feedback` re-renders the body but never re-seeds `options`,
+/// so the green/red feedback always matches the button the user tapped.
+private struct QuizOptionsView: View {
+    private let optionCount = 4
+    private let word: WordEntry
+    private let viewModel: LearnViewModel
+
+    @State private var options: [String]
+    @State private var selectedIndex: Int?
+    @State private var feedback: String?
+
+    init(word: WordEntry, words: [WordEntry], viewModel: LearnViewModel) {
+        self.word = word
+        self.viewModel = viewModel
+        _options = State(initialValue: Self.makeOptions(for: word, in: words))
+    }
+
+    var body: some View {
+        VStack(spacing: 20) {
+            ForEach(0..<optionCount, id: \.self) { index in
+                Button {
+                    answer(index)
+                } label: {
+                    Text(options[index])
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .disabled(selectedIndex != nil)
+                .foregroundColor(feedbackColor(for: index))
+            }
+
+            if let feedback {
+                Text(feedback)
+                    .font(.headline)
+            }
+
+            Button("下一题") {
+                selectedIndex = nil
+                feedback = nil
+                viewModel.next()
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(selectedIndex == nil)
+        }
+    }
+
+    private func answer(_ index: Int) {
         guard selectedIndex == nil else { return }
         selectedIndex = index
         let correct = options[index] == word.meaning
@@ -71,7 +101,7 @@ struct QuizView: View {
         viewModel.markCurrent(mastery: correct ? 2 : 0)
     }
 
-    private func feedbackColor(for index: Int, options: [String], word: WordEntry) -> Color {
+    private func feedbackColor(for index: Int) -> Color {
         guard let selectedIndex else { return .primary }
         if options[index] == word.meaning { return .green }
         if index == selectedIndex { return .red }
@@ -80,7 +110,7 @@ struct QuizView: View {
 
     /// Builds `optionCount` distinct meanings with the correct answer included,
     /// drawing distractors from the rest of the word list where possible.
-    private static func options(for word: WordEntry, in words: [WordEntry]) -> [String] {
+    private static func makeOptions(for word: WordEntry, in words: [WordEntry]) -> [String] {
         let optionCount = 4
         var result = [word.meaning]
         // Prefer real meanings from the word list (better learning value);
@@ -100,8 +130,9 @@ struct QuizView: View {
             }
         }
         let assembled = Array(result.prefix(optionCount))
-        // Shuffle so the correct meaning lands at a random position; callers
-        // match by value, so reordering never breaks answer checking.
+        // Shuffle so the correct meaning lands at a random position. This runs
+        // once per word (see `.id(word.id)` in `QuizView`); callers match by
+        // value, so reordering never breaks answer checking.
         return assembled.shuffled()
     }
 }
