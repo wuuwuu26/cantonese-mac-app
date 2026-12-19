@@ -17,8 +17,15 @@ let package = Package(
             dependencies: ["JyutpingEngine"],
             resources: [.process("Resources")]
         ),
-        .executableTarget(name: "CantoneseMac", dependencies: ["CantoneseCore"]),
+        .executableTarget(
+            name: "CantoneseMac",
+            dependencies: ["CantoneseCore", "JyutpingEngine"]
+        ),
         .testTarget(name: "JyutpingEngineTests", dependencies: ["JyutpingEngine"]),
         .testTarget(name: "CantoneseCoreTests", dependencies: ["CantoneseCore"]),
+        .testTarget(
+            name: "CantoneseMacTests",
+            dependencies: ["CantoneseMac", "CantoneseCore", "JyutpingEngine"]
+        ),
     ]
 )

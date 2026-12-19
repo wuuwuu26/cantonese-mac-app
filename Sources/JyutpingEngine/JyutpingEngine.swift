@@ -5,10 +5,10 @@
 /// lookup (`jyutping(for:)`) and per-character text annotation (`annotate`).
 /// Word-level readings take priority over single-character defaults because
 /// annotation always prefers the longest matching key.
-struct JyutpingEngine {
+public struct JyutpingEngine {
     private var trie = Trie<[String]>()
 
-    init(entries: [JyutpingEntry]) {
+    public init(entries: [JyutpingEntry]) {
         for entry in entries {
             trie.insert(entry.word, entry.jyutpings)
         }
@@ -17,7 +17,7 @@ struct JyutpingEngine {
     /// Returns the preferred reading for `word`, with the jyutpings of a
     /// multi-character word joined by spaces. Returns `nil` when the word is
     /// not in the dictionary.
-    func jyutping(for word: String) -> String? {
+    public func jyutping(for word: String) -> String? {
         guard let readings = trie.search(word) else { return nil }
         return readings.joined(separator: " ")
     }
@@ -28,7 +28,7 @@ struct JyutpingEngine {
     /// position, so a word-level entry overrides any single-character default
     /// for the characters it covers. Characters with no dictionary entry get a
     /// `nil` jyutping.
-    func annotate(_ text: String) -> [JyutpingToken] {
+    public func annotate(_ text: String) -> [JyutpingToken] {
         var tokens: [JyutpingToken] = []
         var index = text.startIndex
 

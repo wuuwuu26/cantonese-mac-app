@@ -3,9 +3,14 @@
 /// `jyutping` is `nil` when the character is not present in the engine's
 /// dictionary. Word-level readings take priority over single-character
 /// defaults (see `JyutpingEngine.annotate`).
-struct JyutpingToken {
-    let character: Character
-    let jyutping: String?
+public struct JyutpingToken {
+    public let character: Character
+    public let jyutping: String?
+
+    public init(character: Character, jyutping: String?) {
+        self.character = character
+        self.jyutping = jyutping
+    }
 }
 
 /// A dictionary record mapping a word to the jyutpings of its characters.
@@ -13,7 +18,12 @@ struct JyutpingToken {
 /// `jyutpings` is aligned by character: `jyutpings[i]` is the reading of the
 /// `i`-th character of `word`. A single-character entry therefore has exactly
 /// one jyutping and represents that character's default reading.
-struct JyutpingEntry {
-    let word: String
-    let jyutpings: [String]
+public struct JyutpingEntry {
+    public let word: String
+    public let jyutpings: [String]
+
+    public init(word: String, jyutpings: [String]) {
+        self.word = word
+        self.jyutpings = jyutpings
+    }
 }
