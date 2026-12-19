@@ -1,0 +1,14 @@
+# SwiftPM build artifacts
+.build/
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# macOS
+.DS_Store
+
+# Swift Package Manager resolved dependencies
+Package.resolved
