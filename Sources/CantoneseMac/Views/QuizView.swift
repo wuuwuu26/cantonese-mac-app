@@ -81,19 +81,25 @@ struct QuizView: View {
     /// Builds `optionCount` distinct meanings with the correct answer included,
     /// drawing distractors from the rest of the word list where possible.
     private static func options(for word: WordEntry, in words: [WordEntry]) -> [String] {
+        let optionCount = 4
         var result = [word.meaning]
+        // Prefer real meanings from the word list (better learning value);
+        // generic English filler is used only as a last-resort fallback.
         let distractors = words
             .map(\.meaning)
             .filter { $0 != word.meaning }
             .uniqued()
         let filler = ["hello", "goodbye", "thank you", "sorry", "yes", "no"]
-        var pool = distractors + filler
-        while result.count < 4, let candidate = pool.popLast() {
+        let pool = distractors + filler
+        var index = 0
+        while result.count < optionCount, index < pool.count {
+            let candidate = pool[index]
+            index += 1
             if !result.contains(candidate) {
                 result.append(candidate)
             }
         }
-        return Array(result.prefix(4))
+        return Array(result.prefix(optionCount))
     }
 }
 

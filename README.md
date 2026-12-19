@@ -1,0 +1,98 @@
+# CantoneseMac · 粤语学习 Mac App
+
+一个可离线使用的 macOS 粤语学习应用：通过**词汇闯关**打基础，借助**影视/生活场景对话**学地道表达，并由**本机免费 DeepSeek AI 伴学**随时答疑。核心功能完全离线可用，AI 不可用时自动优雅降级，不影响词卡、测验、发音、场景与统计。
+
+最低系统要求：macOS 14+。使用 Swift 6.3 / SwiftUI / SwiftData / AVFoundation 构建，无第三方依赖。
+
+## 功能一览
+
+- **词汇闯关**：四选一测验，三态掌握度（认识 / 模糊 / 不认识），进度用 SwiftData 持久化。
+- **场景对话**：茶餐厅、搭地铁等自包含对话，逐句显示汉字、粤拼与发音按钮。
+- **AI 伴学**：讲解、聊天、出题三种模式，支持系统提示词约束「粤语 + 粤拼 + 简短」。
+- **系统发音**：使用 macOS 内置 zh-HK 粤语语音（Sinji），直接朗读汉字（不读粤拼字母串）。
+- **统计**：掌握度分布与复习次数一目了然。
+
+## 技术亮点
+
+- **自研粤拼引擎**（`JyutpingEngine`）：基于 Trie 的最长匹配标注，支持**词级读音覆盖单字默认读音**（如「行」hang4 / hong4 等多音字场景），独立单元测试覆盖。
+- **本机免费 AI 伴学**（`CantoneseCore/AITutor`）：OpenAI 兼容协议接入本机 DeepSeek 代理，默认零成本；端点不可达 / key 失效 / 返回格式异常时返回友好错误而非崩溃。
+- **SwiftUI + SwiftData**：声明式 5 标签页界面与本地进度持久化，纯 SwiftPM 组织，不手写 `.xcodeproj`。
+- **系统粤语 TTS**（AVFoundation）：固定 `zh-HK` 语音，喂入汉字原文，避免把粤拼罗马字读成乱码。
+- **资源随包、内容可扩展**：词库与场景以 JSON 内置，经 `Bundle.module` 读取；损坏或缺失时降级为空集合，App 不崩。
+
+## 运行方式
+
+### 1. 直接运行（SwiftPM）
+
+```bash
+cd ~/Projects/CantoneseMac
+swift run
+```
+
+### 2. 构建并打包成 `.app`
+
+```bash
+swift build -c release
+./scripts/package-app.sh
+# 生成 ./CantoneseMac.app，可直接双击运行，也可传入输出目录：
+# ./scripts/package-app.sh /path/to/output
+```
+
+打包脚本会执行 release 构建，组装最小 `.app` 结构（`Contents/MacOS`、`Info.plist`），并把 SwiftPM 生成的资源包一并拷入，确保词库/场景随 App 移动后仍可用。
+
+### 3. 用 Xcode 打开
+
+```bash
+open Package.swift
+```
+
+在 Xcode 中选择 `CantoneseMac` scheme 运行即可。
+
+### 4. 运行测试
+
+```bash
+swift test
+```
+
+## AI 配置说明
+
+默认配置为**本机演示用**：
+
+- `baseURL` = `http://LOCAL_PROXY_URL/v1`（本机 OpenCode 代理端点）
+- `model` = `LOCAL_PROXY_MODEL`
+- `apiKey` = 内置演示 key（仅用于本机代理，不是真实第三方密钥）
+
+> 这是**开发者本机的演示配置**。公开分发或他人使用时，请务必在 App 的「设置」面板中替换 `baseURL` / `apiKey` / `model` 三项为你自己的配置，避免硬编码的演示 key 被误认为真实密钥。设置会保存到 `UserDefaults`，AI 伴学下次请求即生效；其余功能不依赖 AI。
+
+代码默认值定义在 `Sources/CantoneseCore/AITutor/AIConfig.swift`，设置面板在 `Sources/CantoneseMac/Views/SettingsView.swift`（提供「恢复默认设置」）。
+
+## 词库 / 场景扩展
+
+内容以 JSON 形式内置，修改后重新构建即可生效：
+
+- `Sources/CantoneseCore/Resources/words.json`：词条数组，字段为 `id / word / jyutping / meaning / example / category`。
+- `Sources/CantoneseCore/Resources/scenarios.json`：场景数组，字段为 `id / title / imageName / lines`，其中 `lines` 每项为 `id / speaker / text / jyutping`。
+
+`imageName` 对应 `Sources/CantoneseCore/Resources/Images/` 下的本地图片；若图片不存在，场景页会自动使用 SF Symbol 占位图，不会崩溃，因此图片是可选的。请勿引入有版权争议的图片——建议使用原创或免版权插画。
+
+粤拼映射表位于 `Sources/JyutpingEngine/JyutpingEngine.swift`（及其入口），采用自建映射，仅覆盖首版词库/场景涉及的常用字。扩展新词时如需正确显示粤拼，可相应补充词条映射。
+
+## 项目结构
+
+```
+Sources/
+  JyutpingEngine/    # 粤拼 Trie 引擎（技术内核，独立单测）
+  CantoneseCore/     # Content / Speech / Persistence / AITutor
+  CantoneseMac/      # SwiftUI 可执行 App（5 标签页）
+Tests/               # Swift Testing 单元测试
+scripts/package-app.sh
+```
+
+## Roadmap
+
+- 扩充词库至 200–400 词、场景至 4–6 个（首版为 30 词 / 2 场景）。
+- 为各场景补充原创免版权配图。
+
+## 许可
+
+本项目采用 **MIT License**，详见 [LICENSE](LICENSE)。不引入 GPL / CC-BY-SA 等受限数据；粤拼映射为自建。
