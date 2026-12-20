@@ -13,7 +13,7 @@ struct CantoneseMacApp: App {
     }
 }
 
-/// The five-tab root interface: 词卡 / 测验 / 场景 / AI 伴学 / 统计.
+/// The six-tab root interface: 词卡 / 词库 / 测验 / 场景 / AI 伴学 / 统计.
 @MainActor
 private struct RootView: View {
     /// `LearnViewModel` builds a persistent container with an in-memory
@@ -27,6 +27,11 @@ private struct RootView: View {
             WordCardView(viewModel: viewModel)
                 .tabItem {
                     Label("词卡", systemImage: "rectangle.on.rectangle")
+                }
+
+            WordBankView()
+                .tabItem {
+                    Label(L10n.current.tabWordBank, systemImage: "book.fill")
                 }
 
             QuizView(viewModel: viewModel)
