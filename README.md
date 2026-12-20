@@ -54,7 +54,23 @@ open Package.swift
 swift test
 ```
 
+## 给别人用（分发 / 新用户上手）
+
+本项目是纯 SwiftPM 工程，不含第三方依赖。别人拿到后：
+
+1. **源码运行**：`git clone` 本仓库 → `swift run`（或 `open Package.swift` 用 Xcode 运行），要求 macOS 14+。
+2. **拿 `.app` 双击**：用 `./scripts/package-app.sh` 生成的 `.app` 当前是 **x86_64** 架构；Intel Mac 可直接运行，Apple Silicon 需安装 Rosetta 2。未签名的 `.app` 首次打开可能被 Gatekeeper 拦截，用右键 →「打开」，或终端执行 `xattr -cr <路径>/CantoneseMac.app` 后打开。
+3. **AI 伴学需自行配置**：核心功能（词卡、测验、发音、场景、统计）完全离线可用，无需任何配置。只有 AI 伴学需要有效端点；新用户在「设置」面板选服务商、填自己的 key 即可。
+
 ## AI 配置说明
+
+打开「设置」面板即可选择服务商，预设会自动填好服务地址和模型，你只需粘贴自己的 API Key：
+
+- **DeepSeek 官方**（推荐）：地址 `https://api.deepseek.com/v1`，模型 `deepseek-chat`，key 在 platform.deepseek.com 申请。
+- **OpenRouter**：地址 `https://openrouter.ai/api/v1`，模型 `deepseek/deepseek-chat`，key 在 openrouter.ai 申请。
+- **本机代理**：地址 `http://LOCAL_PROXY_URL/v1`，模型 `LOCAL_PROXY_MODEL`，使用本机 OpenCode 的演示 key。
+
+任何 OpenAI 兼容服务都可通过手动修改「服务地址 / 模型 / 密钥」三项接入。设置保存到 `UserDefaults`，AI 伴学下次请求即生效；连接失败时会显示友好提示，不影响其他功能。
 
 默认配置为**本机演示用**：
 
