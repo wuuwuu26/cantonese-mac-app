@@ -94,6 +94,28 @@ struct LocalizationTests {
         #expect(e.quizPrompt == "What does this word mean?")
     }
 
+    @Test("UI guidance uses standard Chinese, not Cantonese, for the selected language")
+    func uiGuidanceIsStandardChinese() {
+        let s = Strings(language: .simplified)
+        let t = Strings(language: .traditional)
+
+        // Quiz prompt
+        #expect(s.quizPrompt == "这个词是什么意思？")
+        #expect(t.quizPrompt == "這個詞是什麼意思？")
+
+        // AI welcome copy
+        #expect(s.aiWelcome == "你好！我是你的粤语学习伙伴，有什么想问的都可以问我～")
+        #expect(t.aiWelcome == "你好！我是你的粵語學習夥伴，有什麼想問的都可以問我～")
+
+        // AI error copy
+        #expect(s.aiError == "AI 暂不可用，请稍后再试。你可以去「设置」检查 AI 地址及密钥；其他学习功能不受影响。")
+        #expect(t.aiError == "AI 暫不可用，請稍後再試。你可以去「設定」檢查 AI 地址及密鑰；其他學習功能不受影響。")
+
+        // Scenario speak help
+        #expect(s.scenariosSpeakHelp == "朗读这句")
+        #expect(t.scenariosSpeakHelp == "朗讀這句")
+    }
+
     @Test("format helpers and topic list work")
     func formatHelpers() {
         let e = Strings(language: .english)

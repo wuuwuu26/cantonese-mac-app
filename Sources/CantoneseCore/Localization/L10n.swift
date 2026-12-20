@@ -106,7 +106,7 @@ public struct Strings {
     // MARK: - Quiz
 
     public var quizPrompt: String {
-        pick("呢个词系咩意思？", "呢個詞係咩意思？", "What does this word mean?")
+        pick("这个词是什么意思？", "這個詞是什麼意思？", "What does this word mean?")
     }
 
     public var quizCorrect: String {
@@ -184,7 +184,7 @@ public struct Strings {
     }
 
     public var scenariosSpeakHelp: String {
-        pick("朗读呢句", "朗讀呢句", "Read this line aloud")
+        pick("朗读这句", "朗讀這句", "Read this line aloud")
     }
 
     // MARK: - AI tutor
@@ -195,8 +195,8 @@ public struct Strings {
 
     public var aiWelcome: String {
         pick(
-            "你好！我系你嘅粤语学习伙伴，有咩想问都可以问我～",
-            "你好！我係你嘅粵語學習夥伴，有咩想問都可以問我～",
+            "你好！我是你的粤语学习伙伴，有什么想问的都可以问我～",
+            "你好！我是你的粵語學習夥伴，有什麼想問的都可以問我～",
             "Hi! I'm your Cantonese learning partner — ask me anything you like～"
         )
     }
@@ -223,8 +223,8 @@ public struct Strings {
 
     public var aiError: String {
         pick(
-            "AI 暂时唔可用，请稍后再试。你可以去「设置」检查 AI 地址同密钥；其他学习功能唔受影响。",
-            "AI 暫時唔可用，請稍後再試。你可以去「設定」檢查 AI 地址同密鑰；其他學習功能唔受影響。",
+            "AI 暂不可用，请稍后再试。你可以去「设置」检查 AI 地址及密钥；其他学习功能不受影响。",
+            "AI 暫不可用，請稍後再試。你可以去「設定」檢查 AI 地址及密鑰；其他學習功能不受影響。",
             "AI is temporarily unavailable. Please try again later. You can check the AI address and key in Settings; other learning features are unaffected."
         )
     }
