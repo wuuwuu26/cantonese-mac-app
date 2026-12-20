@@ -16,6 +16,10 @@ public enum AITutorError: Error {
 public final class AITutor {
     /// System instructions that force the model to answer in Cantonese, with
     /// Jyutping, briefly, and at a level suitable for learners.
+    ///
+    /// Kept unchanged for backward compatibility with existing callers/tests.
+    /// New code should prefer ``systemPrompt(for:)`` so the explanation
+    /// follows the user's chosen language.
     public static let systemPrompt = """
     你系一位亲切嘅粤语学习助手。请严格遵守以下规则：
     1. 一律用粤语（广东话）回答，唔好用普通话或书面语。
@@ -23,6 +27,46 @@ public final class AITutor {
     3. 回答要简短，尽量用一两句话讲完，唔好冗长。
     4. 用适合语言学习者嘅浅白用词，语气友善鼓励。
     """
+
+    /// Language-aware system prompt: the tutor explains in the user's chosen
+    /// language while ALWAYS annotating Jyutping — the core learning goal.
+    public static func systemPrompt(for language: AppLanguage) -> String {
+        switch language {
+        case .simplified:
+            return """
+            你是一位亲切的粤语学习助手。请严格遵守以下规则：
+            1. 一律用简体中文（普通话）讲解词义和用法，不要用粤语或书面语讲解。
+            2. 每个生词或例句都要附上粤拼（Jyutping），方便学习者认读。
+            3. 回答要简短，尽量用一两句话讲完，不要冗长。
+            4. 用适合语言学习者的浅白用词，语气友善鼓励。
+            """
+        case .traditional:
+            return """
+            你是一位親切的粵語學習助手。請嚴格遵守以下規則：
+            1. 一律用繁體中文講解詞義和用法，不要用粵語或書面語講解。
+            2. 每個生詞或例句都要附上粵拼（Jyutping），方便學習者認讀。
+            3. 回答要簡短，盡量用一兩句話講完，不要冗長。
+            4. 用適合語言學習者的淺白用詞，語氣友善鼓勵。
+            """
+        case .english:
+            return """
+            You are a friendly Cantonese learning assistant. Strictly follow these rules:
+            1. Always explain meanings and usage in English; do not explain in Cantonese.
+            2. Always annotate every new word and example sentence with Jyutping so learners can read them.
+            3. Keep answers brief — one or two short sentences whenever possible.
+            4. Use simple, learner-friendly wording with an encouraging tone.
+            """
+        }
+    }
+
+    /// Picks a request-string variant for the active language.
+    private static func pick(_ simplified: String, _ traditional: String, _ english: String, for language: AppLanguage) -> String {
+        switch language {
+        case .simplified: return simplified
+        case .traditional: return traditional
+        case .english: return english
+        }
+    }
 
     private let config: AIConfig
     private let session: URLSession
@@ -32,24 +76,36 @@ public final class AITutor {
         self.session = session
     }
 
-    /// Explains a word in Cantonese with Jyutping.
-    public func explain(word: String) async -> Result<String, AITutorError> {
-        await complete(userContent: "请解释「\(word)」呢个词，附上粤拼同例句。")
+    /// Explains a word with Jyutping, in the user's chosen language.
+    public func explain(word: String, language: AppLanguage = .current) async -> Result<String, AITutorError> {
+        let request = Self.pick(
+            "请解释「\(word)」这个词，附上粤拼和例句。",
+            "請解釋「\(word)」這個詞，附上粵拼和例句。",
+            "Explain the word \"\(word)\" with Jyutping and an example sentence.",
+            for: language
+        )
+        return await complete(userContent: request, language: language)
     }
 
-    /// Answers an arbitrary learner message in Cantonese.
-    public func chat(_ message: String) async -> Result<String, AITutorError> {
-        await complete(userContent: message)
+    /// Answers an arbitrary learner message in the user's chosen language.
+    public func chat(_ message: String, language: AppLanguage = .current) async -> Result<String, AITutorError> {
+        return await complete(userContent: message, language: language)
     }
 
-    /// Produces a short quiz question for a given category.
-    public func makeQuestion(category: String) async -> Result<String, AITutorError> {
-        await complete(userContent: "请就「\(category)」呢个主题出一条简短嘅粤语练习题，附上粤拼。")
+    /// Produces a short quiz question for a given category in the user's chosen language.
+    public func makeQuestion(category: String, language: AppLanguage = .current) async -> Result<String, AITutorError> {
+        let request = Self.pick(
+            "请就「\(category)」这个主题出一条简短的粤语练习题，附上粤拼。",
+            "請就「\(category)」這個主題出一條簡短的粵語練習題，附上粵拼。",
+            "Give me a short Cantonese practice question about \"\(category)\" with Jyutping.",
+            for: language
+        )
+        return await complete(userContent: request, language: language)
     }
 
     // MARK: - Internals
 
-    private func complete(userContent: String) async -> Result<String, AITutorError> {
+    private func complete(userContent: String, language: AppLanguage) async -> Result<String, AITutorError> {
         let endpoint = config.baseURL.hasSuffix("/")
             ? config.baseURL + "chat/completions"
             : config.baseURL + "/chat/completions"
@@ -65,7 +121,7 @@ public final class AITutor {
         let body: [String: Any] = [
             "model": config.model,
             "messages": [
-                ["role": "system", "content": Self.systemPrompt],
+                ["role": "system", "content": Self.systemPrompt(for: language)],
                 ["role": "user", "content": userContent],
             ],
         ]
