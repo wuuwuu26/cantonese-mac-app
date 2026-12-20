@@ -22,7 +22,15 @@ private struct RootView: View {
     /// write to — and no launch-time failure can crash the app.
     @StateObject private var viewModel = LearnViewModel()
 
+    /// Settings is a separate scene, so changing the language by default only
+    /// re-renders `SettingsView`. Observing `app.language` here makes SwiftUI
+    /// rebuild `RootView` (and every tab view's `L10n.current` reads) the moment
+    /// the stored language changes — the "即时生效" requirement. The value is
+    /// intentionally only read, never used, purely to register the dependency.
+    @AppStorage(AppLanguage.storageKey) private var languageRaw = AppLanguage.simplified.rawValue
+
     var body: some View {
+        let _ = languageRaw
         TabView {
             WordCardView(viewModel: viewModel)
                 .tabItem {

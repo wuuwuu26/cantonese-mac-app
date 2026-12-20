@@ -66,19 +66,21 @@ struct SettingsView: View {
                     }
                 }
             } header: {
-                Text(L10n.current.settingsLanguage)
+                Text(L10n.current.settingsLanguageHeader)
             }
 
             Section {
                 Picker(L10n.current.settingsProvider, selection: $selectedProvider) {
                     ForEach(AIProvider.allCases) { provider in
-                        Text(provider.rawValue).tag(provider)
+                        // Display-localized; the tag stays the stable rawValue
+                        // so persistence and preset matching are unaffected.
+                        Text(L10n.current.settingsProviderName(provider)).tag(provider)
                     }
                 }
                 .onChange(of: selectedProvider) { _, newProvider in
                     applyPreset(newProvider)
                 }
-                Text(selectedProvider.keyHint)
+                Text(L10n.current.settingsProviderHint(selectedProvider))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } header: {

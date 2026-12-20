@@ -287,8 +287,50 @@ public struct Strings {
         pick("语言", "語言", "Language")
     }
 
+    /// Section header for the language picker. Kept distinct from
+    /// `settingsLanguage` so the Picker's inline label and the header don't
+    /// render the same word twice.
+    public var settingsLanguageHeader: String {
+        pick("界面语言", "介面語言", "Interface Language")
+    }
+
     public var settingsProvider: String {
         pick("服务商", "服務商", "Provider")
+    }
+
+    /// Localized display name for an AI provider, independent of the stored
+    /// `rawValue` (which stays stable as the picker tag / persistence key).
+    public func settingsProviderName(_ provider: AIProvider) -> String {
+        switch provider {
+        case .localProxy: return pick("本机代理", "本機代理", "Local Proxy")
+        case .deepSeek:   return pick("DeepSeek 官方", "DeepSeek 官方", "DeepSeek Official")
+        case .openRouter: return "OpenRouter"
+        }
+    }
+
+    /// Localized key hint for an AI provider. Does not touch `AIProvider.keyHint`
+    /// (which remains the Chinese fallback for non-UI use).
+    public func settingsProviderHint(_ provider: AIProvider) -> String {
+        switch provider {
+        case .localProxy:
+            return pick(
+                "本机 OpenCode 代理的演示 key，无需真实密钥。",
+                "本機 OpenCode 代理的演示 key，無需真實密鑰。",
+                "Demo key for the local OpenCode proxy — no real key needed."
+            )
+        case .deepSeek:
+            return pick(
+                "在 platform.deepseek.com 申请 API Key。",
+                "在 platform.deepseek.com 申請 API Key。",
+                "Get an API Key at platform.deepseek.com."
+            )
+        case .openRouter:
+            return pick(
+                "在 openrouter.ai 申请 API Key。",
+                "在 openrouter.ai 申請 API Key。",
+                "Get an API Key at openrouter.ai."
+            )
+        }
     }
 
     public var settingsChooseProvider: String {
