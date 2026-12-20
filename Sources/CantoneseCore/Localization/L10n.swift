@@ -153,6 +153,23 @@ public struct Strings {
         pick("未学", "未學", "Unlearned")
     }
 
+    /// Localized display label for a word-bank category key from words.json.
+    /// The raw key stays the stable Picker tag / filter value; only the label
+    /// follows the active UI language. Unknown keys pass through unchanged so
+    /// future categories remain displayable without a mapping here.
+    public func categoryName(_ key: String) -> String {
+        switch key {
+        case "Greetings": return pick("问候语", "問候語", "Greetings")
+        case "Basics":    return pick("基础", "基礎", "Basics")
+        case "Pronouns":  return pick("代词", "代詞", "Pronouns")
+        case "Verbs":     return pick("动词", "動詞", "Verbs")
+        case "Nouns":     return pick("名词", "名詞", "Nouns")
+        case "Time":      return pick("时间", "時間", "Time")
+        case "People":    return pick("人物", "人物", "People")
+        default:          return key
+        }
+    }
+
     public func bankSummary(total: Int, learned: Int) -> String {
         pick(
             "共 \(total) 词，已学 \(learned) 词",

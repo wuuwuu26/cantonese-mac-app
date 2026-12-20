@@ -86,7 +86,7 @@ struct WordBankView: View {
                     // the app language changes at runtime.
                     Text(L10n.current.bankAll).tag("")
                     ForEach(categories, id: \.self) { category in
-                        Text(category).tag(category)
+                        Text(L10n.current.categoryName(category)).tag(category)
                     }
                 }
                 .pickerStyle(.segmented)

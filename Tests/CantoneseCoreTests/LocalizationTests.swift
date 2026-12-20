@@ -9,7 +9,7 @@ struct LocalizationTests {
     /// that mutate it are `.serialized` so Swift Testing's parallel execution
     /// cannot interleave them and produce false failures.
     private func resetLanguage() {
-        UserDefaults.standard.removeObject(forKey: "app.language")
+        UserDefaults.standard.removeObject(forKey: AppLanguage.storageKey)
     }
 
     @Test("AppLanguage raw values map to stable language keys")
@@ -39,7 +39,7 @@ struct LocalizationTests {
         resetLanguage()
         defer { resetLanguage() }
         AppLanguage.setCurrent(.english)
-        #expect(UserDefaults.standard.string(forKey: "app.language") == "en")
+        #expect(UserDefaults.standard.string(forKey: AppLanguage.storageKey) == "en")
         #expect(AppLanguage.current == .english)
         AppLanguage.setCurrent(.traditional)
         #expect(AppLanguage.current == .traditional)
@@ -49,7 +49,7 @@ struct LocalizationTests {
     func unknownStoredValueFallsBack() {
         resetLanguage()
         defer { resetLanguage() }
-        UserDefaults.standard.set("fr", forKey: "app.language")
+        UserDefaults.standard.set("fr", forKey: AppLanguage.storageKey)
         #expect(AppLanguage.current == .simplified)
     }
 
@@ -114,6 +114,15 @@ struct LocalizationTests {
         // Scenario speak help
         #expect(s.scenariosSpeakHelp == "朗读这句")
         #expect(t.scenariosSpeakHelp == "朗讀這句")
+    }
+
+    @Test("categoryName maps known word-bank categories and passes through unknown keys")
+    func categoryName() {
+        #expect(Strings(language: .english).categoryName("Greetings") == "Greetings")
+        #expect(Strings(language: .simplified).categoryName("Greetings") == "问候语")
+        #expect(Strings(language: .traditional).categoryName("Verbs") == "動詞")
+        #expect(Strings(language: .english).categoryName("FutureCategory") == "FutureCategory")
+        #expect(Strings(language: .simplified).categoryName("FutureCategory") == "FutureCategory")
     }
 
     @Test("format helpers and topic list work")
