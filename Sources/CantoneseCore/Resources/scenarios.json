@@ -33,6 +33,18 @@
         "speaker": "侍應",
         "text": "一共二十八蚊。多謝！",
         "jyutping": "jat1 gung6 ji6 sap6 baat3 man1. do1 ze6!"
+      },
+      {
+        "id": "s001-l6",
+        "speaker": "客人",
+        "text": "呢張係五十蚊，唔該。",
+        "jyutping": "ni1 zoeng1 hai6 ng5 sap6 man1, m4 goi1."
+      },
+      {
+        "id": "s001-l7",
+        "speaker": "侍應",
+        "text": "找返廿二蚊你，慢走！",
+        "jyutping": "zaau2 faan1 jaa6 ji6 man1 nei5, maan6 zau2!"
       }
     ]
   },
@@ -70,6 +82,214 @@
         "speaker": "乘客",
         "text": "唔該晒！",
         "jyutping": "m4 goi1 saai3!"
+      },
+      {
+        "id": "s002-l6",
+        "speaker": "站務員",
+        "text": "唔使客氣，車站入面仲有洗手間。",
+        "jyutping": "m4 sai2 haak3 hei3, ce1 zaam6 jap6 min6 zung6 jau5 sai2 sau2 gaan1."
+      },
+      {
+        "id": "s002-l7",
+        "speaker": "乘客",
+        "text": "知道啦，多謝你。",
+        "jyutping": "zi1 dou3 laa1, do1 ze6 nei5."
+      }
+    ]
+  },
+  {
+    "id": "s003",
+    "title": "買票",
+    "imageName": "tickets",
+    "lines": [
+      {
+        "id": "s003-l1",
+        "speaker": "客人",
+        "text": "唔該，我想買兩張飛。",
+        "jyutping": "m4 goi1, ngo5 soeng2 maai5 loeng5 zoeng1 fei1."
+      },
+      {
+        "id": "s003-l2",
+        "speaker": "售票員",
+        "text": "買邊場？今晚定係聽日？",
+        "jyutping": "maai5 bin1 coeng4? gam1 maan6 ding6 hai6 ting1 jat6?"
+      },
+      {
+        "id": "s003-l3",
+        "speaker": "客人",
+        "text": "聽日晚場，兩張一齊。",
+        "jyutping": "ting1 jat6 maan5 coeng4, loeng5 zoeng1 jat1 cai4."
+      },
+      {
+        "id": "s003-l4",
+        "speaker": "售票員",
+        "text": "好，前排仲有兩張，四百五十蚊。",
+        "jyutping": "hou2, cin4 paai4 zung6 jau5 loeng5 zoeng1, sei3 baak3 ng5 sap6 man1."
+      },
+      {
+        "id": "s003-l5",
+        "speaker": "客人",
+        "text": "平啲得唔得？我係學生。",
+        "jyutping": "ping4 di1 dak1 m4 dak1? ngo5 hai6 hok6 saang1."
+      },
+      {
+        "id": "s003-l6",
+        "speaker": "售票員",
+        "text": "學生飛三百蚊，要睇學生證。",
+        "jyutping": "hok6 saang1 fei1 saam1 baak3 man1, jiu3 tai2 hok6 saang1 zing3."
+      },
+      {
+        "id": "s003-l7",
+        "speaker": "客人",
+        "text": "好，呢度係證同錢，唔該。",
+        "jyutping": "hou2, ni1 dou6 hai6 zing3 tung4 cin4, m4 goi1."
+      }
+    ]
+  },
+  {
+    "id": "s004",
+    "title": "問路",
+    "imageName": "directions",
+    "lines": [
+      {
+        "id": "s004-l1",
+        "speaker": "遊客",
+        "text": "唔好意思，請問去圖書館點行？",
+        "jyutping": "m4 hou2 ji3 si1, cing2 man6 heoi3 tou4 syu1 gun2 dim2 hang4?"
+      },
+      {
+        "id": "s004-l2",
+        "speaker": "路人",
+        "text": "一直行，見到紅綠燈之後右轉。",
+        "jyutping": "jat1 zik6 hang4, gin3 dou2 hung4 luk6 dang1 zi1 hau6 jau6 zyun2."
+      },
+      {
+        "id": "s004-l3",
+        "speaker": "遊客",
+        "text": "大概要行幾耐？",
+        "jyutping": "daai6 koi3 jiu3 hang4 gei2 noi6?"
+      },
+      {
+        "id": "s004-l4",
+        "speaker": "路人",
+        "text": "大約十分鐘就到，唔遠。",
+        "jyutping": "daai6 joek3 sap6 fan1 zung1 zau6 dou3, m4 jyun5."
+      },
+      {
+        "id": "s004-l5",
+        "speaker": "遊客",
+        "text": "咁係咪過馬路之後向左？",
+        "jyutping": "gam2 hai6 mai6 gwo3 maa5 lou6 zi1 hau6 hoeng3 zo2?"
+      },
+      {
+        "id": "s004-l6",
+        "speaker": "路人",
+        "text": "係，行兩分鐘見到座大樓就係。",
+        "jyutping": "hai6, hang4 loeng5 fan1 zung1 gin3 dou2 zo6 daai6 lau4 zau6 hai6."
+      },
+      {
+        "id": "s004-l7",
+        "speaker": "遊客",
+        "text": "多謝晒，你好好人！",
+        "jyutping": "do1 ze6 saai3, nei5 hou2 hou2 jan4!"
+      }
+    ]
+  },
+  {
+    "id": "s005",
+    "title": "購物",
+    "imageName": "shop",
+    "lines": [
+      {
+        "id": "s005-l1",
+        "speaker": "店員",
+        "text": "歡迎光臨，想搵啲咩？",
+        "jyutping": "fun1 jing4 gwong1 lam4, soeng2 wan2 di1 me2?"
+      },
+      {
+        "id": "s005-l2",
+        "speaker": "客人",
+        "text": "我想買件冷衫，有冇藍色？",
+        "jyutping": "ngo5 soeng2 maai5 gin6 laang5 saam1, jau5 mou5 laam4 sik1?"
+      },
+      {
+        "id": "s005-l3",
+        "speaker": "店員",
+        "text": "有，呢件啱啱新到，試下啦。",
+        "jyutping": "jau5, ni1 gin6 ngaam1 ngaam1 san1 dou3, si3 haa5 laa1."
+      },
+      {
+        "id": "s005-l4",
+        "speaker": "客人",
+        "text": "唔錯，幾多錢？有冇折？",
+        "jyutping": "m4 co3, gei2 do1 cin4? jau5 mou5 zit3?"
+      },
+      {
+        "id": "s005-l5",
+        "speaker": "店員",
+        "text": "原價三百八，而家打八折，三百零四。",
+        "jyutping": "jyun4 gaa3 saam1 baak3 baat3, ji4 gaa1 daa2 baat3 zit3, saam1 baak3 ling4 sei3."
+      },
+      {
+        "id": "s005-l6",
+        "speaker": "客人",
+        "text": "平咗好多！好，我買呢件。",
+        "jyutping": "ping4 zo2 hou2 do1! hou2, ngo5 maai5 ni1 gin6."
+      },
+      {
+        "id": "s005-l7",
+        "speaker": "店員",
+        "text": "好，幫你包好，多謝惠顧。",
+        "jyutping": "hou2, bong1 nei5 baau1 hou2, do1 ze6 wai6 gu3."
+      }
+    ]
+  },
+  {
+    "id": "s006",
+    "title": "睇戲",
+    "imageName": "cinema",
+    "lines": [
+      {
+        "id": "s006-l1",
+        "speaker": "阿明",
+        "text": "今晚有冇空？一齊去睇戲啊？",
+        "jyutping": "gam1 maan6 jau5 mou5 hung3? jat1 cai4 heoi3 tai2 hei3 aa3?"
+      },
+      {
+        "id": "s006-l2",
+        "speaker": "阿儀",
+        "text": "好啊！最近有套新戲上映。",
+        "jyutping": "hou2 aa3! zeoi3 gan6 jau5 tou3 san1 hei3 soeng6 jing2."
+      },
+      {
+        "id": "s006-l3",
+        "speaker": "阿明",
+        "text": "睇幾點場？我想睇早場。",
+        "jyutping": "tai2 gei2 dim2 coeng4? ngo5 soeng2 tai2 zou2 coeng4."
+      },
+      {
+        "id": "s006-l4",
+        "speaker": "阿儀",
+        "text": "七點半得唔得？仲有座位。",
+        "jyutping": "cat1 dim2 bun3 dak1 m4 dak1? zung6 jau5 zo6 wai2."
+      },
+      {
+        "id": "s006-l5",
+        "speaker": "阿明",
+        "text": "得，我上網訂兩張飛。",
+        "jyutping": "dak1, ngo5 soeng6 mong5 ding6 loeng5 zoeng1 fei1."
+      },
+      {
+        "id": "s006-l6",
+        "speaker": "阿儀",
+        "text": "好，到時戲院門口見。",
+        "jyutping": "hou2, dou3 si4 hei3 jyun2 mun4 hau2 gin3."
+      },
+      {
+        "id": "s006-l7",
+        "speaker": "阿明",
+        "text": "記得買爆米花同可樂！",
+        "jyutping": "gei3 dak1 maai5 baau3 mai5 faa1 tung4 ho2 lok6!"
       }
     ]
   }
