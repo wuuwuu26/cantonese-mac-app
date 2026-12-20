@@ -322,4 +322,9 @@ public struct Strings {
             "Core features (word cards, quiz, speech, scenarios, stats) work without AI. AI Tutor needs a valid base URL and API key; connection failures show a friendly message and don't affect other features."
         )
     }
+
+    /// Section header grouping the AI provider/URL/key/model fields.
+    public var settingsAISection: String {
+        pick("AI 伴学设置", "AI 伴學設定", "AI Tutor Settings")
+    }
 }

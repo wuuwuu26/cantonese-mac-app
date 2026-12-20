@@ -39,14 +39,16 @@ struct WordCardView: View {
                         // Feed Hanzi directly — never romanization.
                         speech.speak(word.word)
                     } label: {
-                        Label("发音", systemImage: "speaker.wave.2")
+                        Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                     }
 
                     Button {
                         toggleJyutping()
                     } label: {
                         Label(
-                            viewModel.showJyutping ? "隐藏粤拼" : "显示粤拼",
+                            viewModel.showJyutping
+                                ? L10n.current.cardHideJyutping
+                                : L10n.current.cardShowJyutping,
                             systemImage: "character.book.closed"
                         )
                     }
@@ -54,7 +56,7 @@ struct WordCardView: View {
                     Button {
                         Task { await requestExplanation(for: word.word) }
                     } label: {
-                        Label("AI 讲解", systemImage: "sparkles")
+                        Label(L10n.current.cardAIExplain, systemImage: "sparkles")
                     }
                 }
                 .buttonStyle(.bordered)
@@ -77,13 +79,13 @@ struct WordCardView: View {
                 }
 
                 HStack(spacing: 16) {
-                    Button("不认识") { clearExplanation(); viewModel.markCurrent(mastery: 0); viewModel.next() }
-                    Button("模糊") { clearExplanation(); viewModel.markCurrent(mastery: 1); viewModel.next() }
-                    Button("认识") { clearExplanation(); viewModel.markCurrent(mastery: 2); viewModel.next() }
+                    Button(L10n.current.cardUnknown) { clearExplanation(); viewModel.markCurrent(mastery: 0); viewModel.next() }
+                    Button(L10n.current.cardFuzzy) { clearExplanation(); viewModel.markCurrent(mastery: 1); viewModel.next() }
+                    Button(L10n.current.cardKnown) { clearExplanation(); viewModel.markCurrent(mastery: 2); viewModel.next() }
                 }
                 .buttonStyle(.borderedProminent)
             } else {
-                Text("词库为空")
+                Text(L10n.current.cardEmpty)
                     .foregroundColor(.secondary)
             }
         }
@@ -103,7 +105,7 @@ struct WordCardView: View {
 
     @MainActor
     private func requestExplanation(for word: String) async {
-        aiMessage = "AI 讲解生成中…"
+        aiMessage = L10n.current.cardAIExplaining
         explanation = nil
         // Honor the user's saved AI settings, mirroring AITutorView.perform.
         let config = AIConfigStore.load()
@@ -111,6 +113,9 @@ struct WordCardView: View {
         let baseURL = config.baseURL
         let apiKey = config.apiKey
         let model = config.model
+        // Capture the selected language as a Sendable value before crossing
+        // into the detached task so the AI explains in the user's language.
+        let languageRaw = AppLanguage.current.rawValue
 
         // AITutor is not Sendable; build and use it inside a detached task so
         // no main-actor-isolated state is sent across the boundary.
@@ -119,7 +124,7 @@ struct WordCardView: View {
                 baseURL: baseURL,
                 apiKey: apiKey,
                 model: model
-            )).explain(word: word)
+            )).explain(word: word, language: AppLanguage(rawValue: languageRaw) ?? .simplified)
         }.value
         switch result {
         case .success(let text):
@@ -127,7 +132,7 @@ struct WordCardView: View {
             aiMessage = nil
         case .failure:
             explanation = nil
-            aiMessage = "AI 暂时不可用，请稍后再试。核心学习功能仍可正常使用。"
+            aiMessage = L10n.current.cardAIError
         }
     }
 }

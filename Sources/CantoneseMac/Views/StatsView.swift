@@ -27,23 +27,23 @@ struct StatsView: View {
                 summaryCards
 
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("掌握度分布")
+                    Text(L10n.current.statsMastery)
                         .font(.title2.weight(.semibold))
 
-                    masteryBar(title: "认识", count: knownCount, color: .green)
-                    masteryBar(title: "模糊", count: fuzzyCount, color: .orange)
-                    masteryBar(title: "不认识", count: unknownCount, color: .red)
+                    masteryBar(title: L10n.current.statsKnown, count: knownCount, color: .green)
+                    masteryBar(title: L10n.current.statsFuzzy, count: fuzzyCount, color: .orange)
+                    masteryBar(title: L10n.current.statsUnknown, count: unknownCount, color: .red)
                 }
             }
             .padding()
         }
-        .navigationTitle("统计")
+        .navigationTitle(L10n.current.statsTitle)
     }
 
     private var summaryCards: some View {
         HStack(spacing: 16) {
-            statCard(title: "已学单词", value: "\(progress.count)", systemImage: "book.fill")
-            statCard(title: "学习天数", value: "\(studiedDayCount)", systemImage: "calendar")
+            statCard(title: L10n.current.statsWordsLearned, value: "\(progress.count)", systemImage: "book.fill")
+            statCard(title: L10n.current.statsStudyDays, value: "\(studiedDayCount)", systemImage: "calendar")
         }
     }
 

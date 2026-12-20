@@ -46,6 +46,9 @@ enum AIConfigStore {
 /// Provider presets pre-fill the address and model so a new user only pastes
 /// their own key.
 struct SettingsView: View {
+    /// Bound directly to the same key `AppLanguage.current` reads, so a change
+    /// takes effect immediately across all views without extra plumbing.
+    @AppStorage(AppLanguage.storageKey) private var languageRaw = AppLanguage.simplified.rawValue
     @AppStorage(AIConfigStore.baseURLKey) private var baseURL = AIConfig().baseURL
     @AppStorage(AIConfigStore.apiKeyKey) private var apiKey = AIConfig().apiKey
     @AppStorage(AIConfigStore.modelKey) private var model = AIConfig().model
@@ -57,7 +60,17 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section {
-                Picker("服务商", selection: $selectedProvider) {
+                Picker(L10n.current.settingsLanguage, selection: $languageRaw) {
+                    ForEach(AppLanguage.allCases) { language in
+                        Text(language.displayName).tag(language.rawValue)
+                    }
+                }
+            } header: {
+                Text(L10n.current.settingsLanguage)
+            }
+
+            Section {
+                Picker(L10n.current.settingsProvider, selection: $selectedProvider) {
                     ForEach(AIProvider.allCases) { provider in
                         Text(provider.rawValue).tag(provider)
                     }
@@ -69,12 +82,12 @@ struct SettingsView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } header: {
-                Text("选择服务商")
+                Text(L10n.current.settingsChooseProvider)
             }
 
             Section {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("服务地址").font(.headline)
+                    Text(L10n.current.settingsBaseURL).font(.headline)
                     TextField("https://api.deepseek.com/v1", text: $baseURL)
                         .textFieldStyle(.roundedBorder)
                         .onChange(of: baseURL) { _, newURL in
@@ -83,25 +96,25 @@ struct SettingsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("密钥").font(.headline)
-                    SecureField("粘贴你的 API Key", text: $apiKey)
+                    Text(L10n.current.settingsAPIKey).font(.headline)
+                    SecureField(L10n.current.settingsAPIKeyPlaceholder, text: $apiKey)
                         .textFieldStyle(.roundedBorder)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("模型").font(.headline)
+                    Text(L10n.current.settingsModel).font(.headline)
                     TextField("deepseek-chat", text: $model)
                         .textFieldStyle(.roundedBorder)
                 }
             } header: {
-                Text("AI 伴学设置")
+                Text(L10n.current.settingsAISection)
             } footer: {
-                Text("核心功能（词卡、测验、发音、场景、统计）无需 AI 即可使用。AI 伴学需要有效的服务地址与密钥；连接失败时会显示友好提示，不影响其他功能。")
+                Text(L10n.current.settingsAIHint)
                     .font(.footnote)
             }
 
             Section {
-                Button("恢复默认设置") {
+                Button(L10n.current.settingsReset) {
                     AIConfigStore.reset()
                     baseURL = AIConfig().baseURL
                     apiKey = AIConfig().apiKey
@@ -112,6 +125,7 @@ struct SettingsView: View {
         }
         .padding()
         .frame(minWidth: 420)
+        .navigationTitle(L10n.current.settingsTitle)
     }
 
     /// Fills the address and model for a chosen provider, preserving the key

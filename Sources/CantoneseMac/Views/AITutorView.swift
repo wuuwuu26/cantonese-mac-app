@@ -21,13 +21,22 @@ struct AITutorView: View {
         let text: String
     }
 
-    private static let categories = ["日常会话", "茶餐厅", "搭地铁", "问路", "购物"]
+    /// Learning-category labels come from `L10n` so the picker follows the
+    /// selected language at render time. Selection is kept as an index so it
+    /// stays valid when the language (and therefore the labels) changes.
+    private var categories: [String] { L10n.current.aiCategories }
+    private var category: String {
+        let all = categories
+        return all[min(categoryIndex, all.count - 1)]
+    }
 
+    /// Greeting is seeded once at init; a language change at runtime won't
+    /// refresh this one bubble (acceptable per the brief).
     @State private var messages: [Message] = [
-        Message(role: .system, text: "你好！我系你嘅粤语学习伙伴，有咩想问都可以问我～")
+        Message(role: .system, text: L10n.current.aiWelcome)
     ]
     @State private var input: String = ""
-    @State private var category: String = AITutorView.categories[0]
+    @State private var categoryIndex: Int = 0
     @State private var isBusy = false
 
     var body: some View {
@@ -52,16 +61,24 @@ struct AITutorView: View {
             Divider()
 
             VStack(spacing: 10) {
+                if isBusy {
+                    Text(L10n.current.aiBusy)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
                 HStack(spacing: 8) {
-                    Picker("主题", selection: $category) {
-                        ForEach(Self.categories, id: \.self) { Text($0).tag($0) }
+                    Picker(L10n.current.aiTopic, selection: $categoryIndex) {
+                        ForEach(categories.indices, id: \.self) { index in
+                            Text(categories[index]).tag(index)
+                        }
                     }
                     .frame(width: 150)
 
                     Button {
                         askQuestion()
                     } label: {
-                        Label("动态出题", systemImage: "questionmark.bubble")
+                        Label(L10n.current.aiDynamicQuestion, systemImage: "questionmark.bubble")
                     }
                     .buttonStyle(.bordered)
                     .disabled(isBusy)
@@ -70,14 +87,14 @@ struct AITutorView: View {
                 }
 
                 HStack(spacing: 8) {
-                    TextField("输入你想问的问题…", text: $input)
+                    TextField(L10n.current.aiInputPlaceholder, text: $input)
                         .textFieldStyle(.roundedBorder)
                         .onSubmit(sendMessage)
 
                     Button {
                         sendMessage()
                     } label: {
-                        Label("发送", systemImage: "paperplane")
+                        Label(L10n.current.aiSend, systemImage: "paperplane")
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(isBusy || input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -85,7 +102,7 @@ struct AITutorView: View {
             }
             .padding()
         }
-        .navigationTitle("AI 伴学")
+        .navigationTitle(L10n.current.aiTitle)
     }
 
     // MARK: - Bubble rendering
@@ -129,15 +146,23 @@ struct AITutorView: View {
         guard !text.isEmpty, !isBusy else { return }
         messages.append(Message(role: .user, text: text))
         input = ""
-        perform { tutor in await tutor.chat(text) }
+        // Capture a Sendable value before crossing into the detached task.
+        let languageRaw = AppLanguage.current.rawValue
+        perform { tutor in
+            await tutor.chat(text, language: AppLanguage(rawValue: languageRaw) ?? .simplified)
+        }
     }
 
     @MainActor
     private func askQuestion() {
         guard !isBusy else { return }
         let chosen = category
-        messages.append(Message(role: .user, text: "帮我出一条「\(chosen)」练习题"))
-        perform { tutor in await tutor.makeQuestion(category: chosen) }
+        messages.append(Message(role: .user, text: L10n.current.aiQuestionRequest(category: chosen)))
+        // Capture a Sendable value before crossing into the detached task.
+        let languageRaw = AppLanguage.current.rawValue
+        perform { tutor in
+            await tutor.makeQuestion(category: chosen, language: AppLanguage(rawValue: languageRaw) ?? .simplified)
+        }
     }
 
     /// Runs an AI operation off the main actor with a fresh tutor built from
@@ -171,7 +196,7 @@ struct AITutorView: View {
             case .failure:
                 messages.append(Message(
                     role: .system,
-                    text: "AI 暂时唔可用，请稍后再试。你可以去「设置」检查 AI 地址同密钥；其他学习功能唔受影响。"
+                    text: L10n.current.aiError
                 ))
             }
             isBusy = false

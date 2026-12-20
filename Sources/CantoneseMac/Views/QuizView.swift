@@ -11,7 +11,7 @@ struct QuizView: View {
     var body: some View {
         VStack(spacing: 20) {
             if let word = viewModel.currentWord {
-                Text("呢个词系咩意思？")
+                Text(L10n.current.quizPrompt)
                     .font(.headline)
 
                 Text(word.word)
@@ -34,7 +34,7 @@ struct QuizView: View {
                 // identity, so the @State options ordering is preserved.
                 .id(word.id)
             } else {
-                Text("词库为空")
+                Text(L10n.current.quizEmpty)
                     .foregroundColor(.secondary)
             }
         }
@@ -54,9 +54,16 @@ private struct QuizOptionsView: View {
     private let word: WordEntry
     private let viewModel: LearnViewModel
 
+    /// Stores the answer result, not localized text, so the feedback copy is
+    /// produced by `L10n.current` at render time and follows language changes.
+    private enum Feedback {
+        case correct
+        case incorrect(String)
+    }
+
     @State private var options: [String]
     @State private var selectedIndex: Int?
-    @State private var feedback: String?
+    @State private var feedback: Feedback?
 
     init(word: WordEntry, words: [WordEntry], viewModel: LearnViewModel) {
         self.word = word
@@ -79,11 +86,11 @@ private struct QuizOptionsView: View {
             }
 
             if let feedback {
-                Text(feedback)
+                Text(feedbackText(feedback))
                     .font(.headline)
             }
 
-            Button("下一题") {
+            Button(L10n.current.quizNext) {
                 selectedIndex = nil
                 feedback = nil
                 viewModel.next()
@@ -93,11 +100,18 @@ private struct QuizOptionsView: View {
         }
     }
 
+    private func feedbackText(_ feedback: Feedback) -> String {
+        switch feedback {
+        case .correct: return L10n.current.quizCorrect
+        case .incorrect(let answer): return L10n.current.quizIncorrect(correctAnswer: answer)
+        }
+    }
+
     private func answer(_ index: Int) {
         guard selectedIndex == nil else { return }
         selectedIndex = index
         let correct = options[index] == word.meaning
-        feedback = correct ? "答对了！" : "答错了，正确答案：\(word.meaning)"
+        feedback = correct ? .correct : .incorrect(word.meaning)
         viewModel.markCurrent(mastery: correct ? 2 : 0)
     }
 

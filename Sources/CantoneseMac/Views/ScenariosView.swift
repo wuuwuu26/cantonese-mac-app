@@ -20,15 +20,15 @@ struct ScenariosView: View {
                 Label(scenario.title, systemImage: "bubble.left.and.bubble.right")
                     .tag(scenario.id)
             }
-            .navigationTitle("场景对话")
+            .navigationTitle(L10n.current.scenariosTitle)
         } detail: {
             if let scenario = selectedScenario ?? scenarios.first {
                 ScenarioDetailView(scenario: scenario)
             } else {
                 ContentUnavailableView(
-                    "暂无场景",
+                    L10n.current.scenariosEmpty,
                     systemImage: "bubble.left.and.bubble.right",
-                    description: Text("场景内容暂时无法载入，其他学习功能仍可正常使用。")
+                    description: Text(L10n.current.scenariosUnavailable)
                 )
             }
         }
@@ -79,7 +79,7 @@ private struct ScenarioDetailView: View {
                 VStack(spacing: 6) {
                     Image(systemName: "photo")
                         .font(.system(size: 44))
-                    Text("场景配图")
+                    Text(L10n.current.scenariosImagePlaceholder)
                         .font(.caption)
                 }
                 .foregroundStyle(.secondary)
@@ -103,11 +103,11 @@ private struct ScenarioDetailView: View {
                     // Feed Hanzi to the synthesizer — never the Jyutping string.
                     speech.speak(line.text)
                 } label: {
-                    Label("发音", systemImage: "speaker.wave.2")
+                    Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                         .font(.caption)
                 }
                 .buttonStyle(.borderless)
-                .help("朗读呢句")
+                .help(L10n.current.scenariosSpeakHelp)
             }
 
             Text(line.jyutping)

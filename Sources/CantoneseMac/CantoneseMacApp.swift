@@ -26,7 +26,7 @@ private struct RootView: View {
         TabView {
             WordCardView(viewModel: viewModel)
                 .tabItem {
-                    Label("词卡", systemImage: "rectangle.on.rectangle")
+                    Label(L10n.current.tabWordCard, systemImage: "rectangle.on.rectangle")
                 }
 
             WordBankView()
@@ -36,22 +36,22 @@ private struct RootView: View {
 
             QuizView(viewModel: viewModel)
                 .tabItem {
-                    Label("测验", systemImage: "checkmark.circle")
+                    Label(L10n.current.tabQuiz, systemImage: "checkmark.circle")
                 }
 
             ScenariosView()
                 .tabItem {
-                    Label("场景", systemImage: "bubble.left.and.bubble.right")
+                    Label(L10n.current.tabScenarios, systemImage: "bubble.left.and.bubble.right")
                 }
 
             AITutorView()
                 .tabItem {
-                    Label("AI 伴学", systemImage: "sparkles")
+                    Label(L10n.current.tabAITutor, systemImage: "sparkles")
                 }
 
             StatsView()
                 .tabItem {
-                    Label("统计", systemImage: "chart.bar")
+                    Label(L10n.current.tabStats, systemImage: "chart.bar")
                 }
         }
         .modelContext(viewModel.modelContext)
