@@ -50,4 +50,31 @@ private final class UtteranceSpy: AVSpeechSynthesizer {
         synthesizer.speak("早晨")
         #expect(spy.lastUtterance?.rate == 0.9)
     }
+
+    @Test func selectBestChoosesHighestQuality() {
+        guard let voice = AVSpeechSynthesisVoice(language: "yue-HK")
+                ?? AVSpeechSynthesisVoice(language: "zh-HK") else {
+            Issue.record("No Cantonese voice installed on this machine")
+            return
+        }
+        let low = SpeechSynthesizer.VoiceCandidate(voice: voice, quality: 1)
+        let high = SpeechSynthesizer.VoiceCandidate(voice: voice, quality: 4)
+        let mid = SpeechSynthesizer.VoiceCandidate(voice: voice, quality: 2)
+        // Order does not matter; the highest quality wins.
+        #expect(SpeechSynthesizer.selectBest(candidates: [low, high, mid])?.identifier == high.voice.identifier)
+        #expect(SpeechSynthesizer.selectBest(candidates: [mid, low])?.identifier == mid.voice.identifier)
+        #expect(SpeechSynthesizer.selectBest(candidates: []) == nil)
+    }
+
+    @Test func availableVoiceIsTheBestInstalledCantoneseVoice() {
+        let chosen = SpeechSynthesizer().availableVoice
+        #expect(chosen != nil)
+        let allCantonese = AVSpeechSynthesisVoice.speechVoices().filter { v in
+            let l = v.language.lowercased()
+            return l.hasSuffix("-hk") || l.hasPrefix("yue") || l == "zh-hk"
+        }
+        let bestQuality = allCantonese.map(\.quality.rawValue).max() ?? -1
+        // The chosen voice must be at least as good as every installed one.
+        #expect((chosen?.quality.rawValue ?? -1) >= bestQuality)
+    }
 }

@@ -1,20 +1,34 @@
 import Foundation
 import AVFoundation
 
-/// Speaks Cantonese text using the on-device zh-HK voice (Sinji).
+/// Speaks Cantonese text using the best available on-device zh-HK voice.
 ///
 /// The `hanzi` passed to `speak(_:)` is fed directly to `AVSpeechUtterance`.
 /// Never convert it to Jyutping romanization — speaking romanization letters
 /// produces garbled audio.
+///
+/// Among installed Cantonese voices (Sinji compact / enhanced, Aasing, Fung,
+/// …), the highest-quality one is chosen automatically, so downloading a
+/// "高音质" / "优化音质" Cantonese voice in System Settings immediately improves
+/// playback without any app change.
 public final class SpeechSynthesizer {
+    /// A selectable voice together with its quality, injectable for tests.
+    public struct VoiceCandidate {
+        public let voice: AVSpeechSynthesisVoice
+        public let quality: Int
+        public init(voice: AVSpeechSynthesisVoice, quality: Int) {
+            self.voice = voice
+            self.quality = quality
+        }
+    }
+
     public let availableVoice: AVSpeechSynthesisVoice?
 
     private let synthesizer: AVSpeechSynthesizer
     private let rate: Float
 
-    /// A learner-friendly rate: the only on-device Cantonese voice (Sinji)
-    /// is a default-quality voice, so speaking a little slower than the system
-    /// default makes each syllable clearer. ~0.75× the default rate.
+    /// A learner-friendly rate: a slower delivery makes each syllable clearer.
+    /// ~0.75× the default rate.
     public static let learnerRate: Float = AVSpeechUtteranceDefaultSpeechRate * 0.75
 
     /// Public interface required by the app. Defaults to the learner-friendly
@@ -27,27 +41,32 @@ public final class SpeechSynthesizer {
     init(voiceIdentifier: String = "zh-HK", synthesizer: AVSpeechSynthesizer, rate: Float = learnerRate) {
         self.synthesizer = synthesizer
         self.rate = rate
+        self.availableVoice = Self.resolveBestCantoneseVoice(voiceIdentifier: voiceIdentifier)
+    }
 
-        // 1. Exact identifier match (e.g. a full com.apple.voice... identifier).
-        var resolved = AVSpeechSynthesisVoice(identifier: voiceIdentifier)
+    /// Picks the highest-quality voice from the given candidates.
+    ///
+    /// Ties keep the first candidate (stable), and nil candidates are ignored.
+    public static func selectBest(candidates: [VoiceCandidate]) -> AVSpeechSynthesisVoice? {
+        candidates.max { $0.quality < $1.quality }?.voice
+    }
 
-        // 2. Filter installed voices by language tag. macOS may report the
-        //    Cantonese voice as "yue-HK" rather than "zh-HK", so match either
-        //    the exact tag or the HK region suffix.
-        if resolved == nil {
-            resolved = AVSpeechSynthesisVoice.speechVoices().first { voice in
-                voice.language == voiceIdentifier
-                    || voice.language.hasSuffix("-HK")
-            }
+    /// Builds candidates from all installed Cantonese voices, then selects the
+    /// best. `voiceIdentifier` is used only as a fallback when no Cantonese
+    /// voice is found by language.
+    private static func resolveBestCantoneseVoice(voiceIdentifier: String) -> AVSpeechSynthesisVoice? {
+        let all = AVSpeechSynthesisVoice.speechVoices()
+        let cantonese = all.filter { voice in
+            let lang = voice.language.lowercased()
+            return lang.hasSuffix("-hk") || lang.hasPrefix("yue") || lang == "zh-hk"
         }
-
-        // 3. Language-based lookup resolves "zh-HK" to Sinji on this machine
-        //    even when identifier-based lookup returns nil.
-        if resolved == nil {
-            resolved = AVSpeechSynthesisVoice(language: voiceIdentifier)
+        if !cantonese.isEmpty {
+            let candidates = cantonese.map { VoiceCandidate(voice: $0, quality: $0.quality.rawValue) }
+            return selectBest(candidates: candidates)
         }
-
-        self.availableVoice = resolved
+        // Fallback: exact identifier, then language-based lookup.
+        return AVSpeechSynthesisVoice(identifier: voiceIdentifier)
+            ?? AVSpeechSynthesisVoice(language: voiceIdentifier)
     }
 
     /// Speaks the given Hanzi text directly. No Jyutping conversion.
