@@ -89,7 +89,14 @@ swift test
 - `Sources/CantoneseCore/Resources/words.json`：词条数组，字段为 `id / word / jyutping / meaning / example / category`。
 - `Sources/CantoneseCore/Resources/scenarios.json`：场景数组，字段为 `id / title / imageName / lines`，其中 `lines` 每项为 `id / speaker / text / jyutping`。
 
-`imageName` 对应 `Sources/CantoneseCore/Resources/Images/` 下的本地图片；若图片不存在，场景页会自动使用 SF Symbol 占位图，不会崩溃，因此图片是可选的。请勿引入有版权争议的图片——建议使用原创或免版权插画。
+`imageName` 对应 `Sources/CantoneseCore/Resources/Images/` 下的本地图片；若图片不存在，场景页会自动使用 SF Symbol 占位图，不会崩溃，因此图片是可选的。
+
+**图片命名约定**（把图片放进 `Sources/CantoneseCore/Resources/Images/` 即自动生效）：
+- 场景配图：用 `scenarios.json` 里的 `imageName` 值命名，如 `cafe.png`、`metro.png`、`tickets.png`、`directions.png`、`shop.png`、`cinema.png`。
+- 词卡配图：用词条 `id` 命名，如 `w001.png`、`w002.png`；未放图的词会显示按分类自动生成的 SF Symbol 占位图。
+- 支持 png/jpg/jpeg/webp/heic/tiff 格式。图片通过 `Bundle.module` 加载（不是 main bundle），务必使用 `ImageLoader`。
+
+请勿引入有版权争议的图片——建议使用原创或免版权插画。
 
 粤拼映射表位于 `Sources/JyutpingEngine/JyutpingEngine.swift`（及其入口），采用自建映射，仅覆盖首版词库/场景涉及的常用字。扩展新词时如需正确显示粤拼，可相应补充词条映射。
 

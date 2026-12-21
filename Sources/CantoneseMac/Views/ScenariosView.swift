@@ -69,7 +69,7 @@ private struct ScenarioDetailView: View {
     /// Uses a real image asset when one is bundled, otherwise a placeholder.
     @ViewBuilder
     private var headerImage: some View {
-        if let nsImage = NSImage(named: scenario.imageName) {
+        if let nsImage = ImageLoader.image(named: scenario.imageName) {
             Image(nsImage: nsImage)
                 .resizable()
                 .scaledToFill()

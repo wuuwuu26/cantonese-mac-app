@@ -33,6 +33,8 @@ struct WordCardView: View {
     var body: some View {
         VStack(spacing: 20) {
             if let word = viewModel.currentWord {
+                wordImage(for: word)
+
                 Text(word.word)
                     .font(.system(size: 56, weight: .semibold))
 
@@ -106,6 +108,46 @@ struct WordCardView: View {
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// Shows the bundled image named after the word's id (e.g. `w001.png`)
+    /// when present; otherwise a category-based SF Symbol placeholder. Drop
+    /// generated images into Sources/CantoneseCore/Resources/Images/ named by
+    /// word id to have them appear here automatically.
+    @ViewBuilder
+    private func wordImage(for word: WordEntry) -> some View {
+        if let nsImage = ImageLoader.image(named: word.id) {
+            Image(nsImage: nsImage)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 160)
+                .cornerRadius(12)
+        } else {
+            ZStack {
+                Color.accentColor.opacity(0.10)
+                Image(systemName: categorySymbol(word.category))
+                    .font(.system(size: 48))
+                    .foregroundStyle(.secondary)
+            }
+            .frame(width: 200, height: 120)
+            .cornerRadius(12)
+        }
+    }
+
+    private func categorySymbol(_ category: String) -> String {
+        switch category {
+        case "Greetings": return "hand.wave"
+        case "Verbs": return "figure.walk"
+        case "Nouns": return "square.grid.2x2"
+        case "Food": return "fork.knife"
+        case "Places": return "map"
+        case "Numbers": return "number"
+        case "Time": return "clock"
+        case "People": return "person.2"
+        case "Adjectives": return "sparkles"
+        case "Questions": return "questionmark.circle"
+        default: return "character.book.closed"
+        }
     }
 
     private func toggleJyutping() {
