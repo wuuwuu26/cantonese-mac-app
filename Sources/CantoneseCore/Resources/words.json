@@ -49,6 +49,150 @@
   },
   {
     "id": "w007",
+    "word": "晚安",
+    "jyutping": "maan5 ngon1",
+    "meaning": "good night",
+    "example": "晚安，早啲瞓啦。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w008",
+    "word": "午安",
+    "jyutping": "ng5 ngon1",
+    "meaning": "good afternoon",
+    "example": "午安，食咗飯未？",
+    "category": "Greetings"
+  },
+  {
+    "id": "w009",
+    "word": "嗨",
+    "jyutping": "haai1",
+    "meaning": "hi / hello",
+    "example": "嗨，好耐冇見！",
+    "category": "Greetings"
+  },
+  {
+    "id": "w010",
+    "word": "喂",
+    "jyutping": "wai3",
+    "meaning": "hello (phone / casual)",
+    "example": "喂，邊位呀？",
+    "category": "Greetings"
+  },
+  {
+    "id": "w011",
+    "word": "早晨好",
+    "jyutping": "zou2 san4 hou2",
+    "meaning": "good morning",
+    "example": "早晨好，今日精神好好。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w012",
+    "word": "恭喜",
+    "jyutping": "gung1 hei2",
+    "meaning": "congratulations",
+    "example": "恭喜！恭喜你升職！",
+    "category": "Greetings"
+  },
+  {
+    "id": "w013",
+    "word": "生日快樂",
+    "jyutping": "saang1 jat6 faai3 lok6",
+    "meaning": "happy birthday",
+    "example": "生日快樂，身體健康！",
+    "category": "Greetings"
+  },
+  {
+    "id": "w014",
+    "word": "新年好",
+    "jyutping": "san1 nin4 hou2",
+    "meaning": "happy new year",
+    "example": "新年好，恭喜發財！",
+    "category": "Greetings"
+  },
+  {
+    "id": "w015",
+    "word": "請問",
+    "jyutping": "cing2 man6",
+    "meaning": "excuse me / may I ask",
+    "example": "請問，廁所喺邊度？",
+    "category": "Greetings"
+  },
+  {
+    "id": "w016",
+    "word": "不好意思",
+    "jyutping": "bat1 hou2 ji1 si1",
+    "meaning": "excuse me / sorry",
+    "example": "不好意思，阻住你。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w017",
+    "word": "沒關係",
+    "jyutping": "mut6 gwaan1 hai6",
+    "meaning": "never mind / it's ok",
+    "example": "沒關係，唔緊要。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w018",
+    "word": "唔緊要",
+    "jyutping": "m4 gan2 jiu3",
+    "meaning": "it doesn't matter",
+    "example": "唔緊要，下次再嚟。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w019",
+    "word": "不客氣",
+    "jyutping": "bat1 haak3 hei3",
+    "meaning": "you're welcome",
+    "example": "不客氣，舉手之勞。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w020",
+    "word": "慢走",
+    "jyutping": "maan6 zau2",
+    "meaning": "take care / bye",
+    "example": "慢走，下次再見。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w021",
+    "word": "下次見",
+    "jyutping": "haa6 ci3 gin3",
+    "meaning": "see you next time",
+    "example": "下次見，保重。",
+    "category": "Greetings"
+  },
+  {
+    "id": "w022",
+    "word": "久仰",
+    "jyutping": "gau2 joeng5",
+    "meaning": "nice to meet you (polite)",
+    "example": "久仰久仰！",
+    "category": "Greetings"
+  },
+  {
+    "id": "w023",
+    "word": "借過",
+    "jyutping": "ze3 gwo3",
+    "meaning": "excuse me (passing by)",
+    "example": "借過，借過！",
+    "category": "Greetings"
+  },
+  {
+    "id": "w024",
+    "word": "萬事如意",
+    "jyutping": "maan6 si6 jyu4 ji3",
+    "meaning": "may all go well",
+    "example": "新年萬事如意！",
+    "category": "Greetings"
+  },
+  {
+    "id": "w025",
     "word": "係",
     "jyutping": "hai6",
     "meaning": "yes / to be",
@@ -56,7 +200,7 @@
     "category": "Basics"
   },
   {
-    "id": "w008",
+    "id": "w026",
     "word": "唔",
     "jyutping": "m4",
     "meaning": "no / not",
@@ -64,7 +208,183 @@
     "category": "Basics"
   },
   {
-    "id": "w009",
+    "id": "w027",
+    "word": "好",
+    "jyutping": "hou2",
+    "meaning": "good / okay",
+    "example": "好，就咁決定。",
+    "category": "Basics"
+  },
+  {
+    "id": "w028",
+    "word": "唔好",
+    "jyutping": "m4 hou2",
+    "meaning": "not good / don't",
+    "example": "唔好咁做。",
+    "category": "Basics"
+  },
+  {
+    "id": "w029",
+    "word": "有",
+    "jyutping": "jau5",
+    "meaning": "to have",
+    "example": "我有時間。",
+    "category": "Basics"
+  },
+  {
+    "id": "w030",
+    "word": "冇",
+    "jyutping": "mou5",
+    "meaning": "not have",
+    "example": "我冇錢。",
+    "category": "Basics"
+  },
+  {
+    "id": "w031",
+    "word": "要",
+    "jyutping": "jiu3",
+    "meaning": "to want / need",
+    "example": "我要杯水。",
+    "category": "Basics"
+  },
+  {
+    "id": "w032",
+    "word": "唔使",
+    "jyutping": "m4 sai2",
+    "meaning": "no need",
+    "example": "唔使客氣。",
+    "category": "Basics"
+  },
+  {
+    "id": "w033",
+    "word": "可以",
+    "jyutping": "ho2 ji5",
+    "meaning": "can / may",
+    "example": "我可以幫你。",
+    "category": "Basics"
+  },
+  {
+    "id": "w034",
+    "word": "唔可以",
+    "jyutping": "m4 ho2 ji5",
+    "meaning": "cannot",
+    "example": "呢度唔可以泊車。",
+    "category": "Basics"
+  },
+  {
+    "id": "w035",
+    "word": "係咪",
+    "jyutping": "hai6 mai6",
+    "meaning": "is it / yes or no",
+    "example": "係咪真嘅？",
+    "category": "Basics"
+  },
+  {
+    "id": "w036",
+    "word": "咁",
+    "jyutping": "gam2",
+    "meaning": "so / like this",
+    "example": "咁做唔啱。",
+    "category": "Basics"
+  },
+  {
+    "id": "w037",
+    "word": "呢個",
+    "jyutping": "ni1 go3",
+    "meaning": "this",
+    "example": "呢個係我嘅。",
+    "category": "Basics"
+  },
+  {
+    "id": "w038",
+    "word": "嗰個",
+    "jyutping": "go2 go3",
+    "meaning": "that",
+    "example": "嗰個貴啲。",
+    "category": "Basics"
+  },
+  {
+    "id": "w039",
+    "word": "呢啲",
+    "jyutping": "ni1 di1",
+    "meaning": "these",
+    "example": "呢啲都係新嘅。",
+    "category": "Basics"
+  },
+  {
+    "id": "w040",
+    "word": "嗰啲",
+    "jyutping": "go2 di1",
+    "meaning": "those",
+    "example": "嗰啲我唔要。",
+    "category": "Basics"
+  },
+  {
+    "id": "w041",
+    "word": "一個",
+    "jyutping": "jat1 go3",
+    "meaning": "one (general)",
+    "example": "我要一個。",
+    "category": "Basics"
+  },
+  {
+    "id": "w042",
+    "word": "啲",
+    "jyutping": "di1",
+    "meaning": "some / plural marker",
+    "example": "啲人好多。",
+    "category": "Basics"
+  },
+  {
+    "id": "w043",
+    "word": "晒",
+    "jyutping": "saai3",
+    "meaning": "all / completely",
+    "example": "食晒啦。",
+    "category": "Basics"
+  },
+  {
+    "id": "w044",
+    "word": "添",
+    "jyutping": "tim1",
+    "meaning": "too / as well",
+    "example": "我都要添。",
+    "category": "Basics"
+  },
+  {
+    "id": "w045",
+    "word": "啦",
+    "jyutping": "laa1",
+    "meaning": "particle (suggestion)",
+    "example": "食飯啦。",
+    "category": "Basics"
+  },
+  {
+    "id": "w046",
+    "word": "啰",
+    "jyutping": "lo1",
+    "meaning": "particle (obvious)",
+    "example": "係咁啰。",
+    "category": "Basics"
+  },
+  {
+    "id": "w047",
+    "word": "喎",
+    "jyutping": "wo3",
+    "meaning": "particle (reminder)",
+    "example": "佢話佢唔嚟喎。",
+    "category": "Basics"
+  },
+  {
+    "id": "w048",
+    "word": "啩",
+    "jyutping": "gwaa3",
+    "meaning": "particle (doubt)",
+    "example": "佢會嚟啩？",
+    "category": "Basics"
+  },
+  {
+    "id": "w049",
     "word": "我",
     "jyutping": "ngo5",
     "meaning": "I / me",
@@ -72,7 +392,7 @@
     "category": "Pronouns"
   },
   {
-    "id": "w010",
+    "id": "w050",
     "word": "你",
     "jyutping": "nei5",
     "meaning": "you",
@@ -80,7 +400,7 @@
     "category": "Pronouns"
   },
   {
-    "id": "w011",
+    "id": "w051",
     "word": "佢",
     "jyutping": "keoi5",
     "meaning": "he / she / it",
@@ -88,7 +408,151 @@
     "category": "Pronouns"
   },
   {
-    "id": "w012",
+    "id": "w052",
+    "word": "我哋",
+    "jyutping": "ngo5 dei6",
+    "meaning": "we / us",
+    "example": "我哋去睇戲。",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w053",
+    "word": "你哋",
+    "jyutping": "nei5 dei6",
+    "meaning": "you (plural)",
+    "example": "你哋幾時嚟？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w054",
+    "word": "佢哋",
+    "jyutping": "keoi5 dei6",
+    "meaning": "they / them",
+    "example": "佢哋喺度等。",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w055",
+    "word": "自己",
+    "jyutping": "zi6 gei2",
+    "meaning": "oneself",
+    "example": "自己做決定。",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w056",
+    "word": "大家",
+    "jyutping": "daai6 gaa1",
+    "meaning": "everyone",
+    "example": "大家好！",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w057",
+    "word": "邊個",
+    "jyutping": "bin1 go3",
+    "meaning": "who",
+    "example": "邊個係你阿哥？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w058",
+    "word": "咩",
+    "jyutping": "me1",
+    "meaning": "what",
+    "example": "你講咩？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w059",
+    "word": "乜",
+    "jyutping": "mat1",
+    "meaning": "what",
+    "example": "乜嘢事？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w060",
+    "word": "邊度",
+    "jyutping": "bin1 dou6",
+    "meaning": "where",
+    "example": "你去邊度？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w061",
+    "word": "幾時",
+    "jyutping": "gei2 si4",
+    "meaning": "when",
+    "example": "幾時出發？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w062",
+    "word": "點解",
+    "jyutping": "dim2 gaai2",
+    "meaning": "why",
+    "example": "點解咁做？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w063",
+    "word": "點樣",
+    "jyutping": "dim2 joeng6",
+    "meaning": "how",
+    "example": "點樣去車站？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w064",
+    "word": "呢度",
+    "jyutping": "ni1 dou6",
+    "meaning": "here",
+    "example": "我喺呢度。",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w065",
+    "word": "嗰度",
+    "jyutping": "go2 dou6",
+    "meaning": "there",
+    "example": "佢喺嗰度。",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w066",
+    "word": "邊屬",
+    "jyutping": "bin1 suk6",
+    "meaning": "which (group)",
+    "example": "你係邊屬嘅？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w067",
+    "word": "誰",
+    "jyutping": "seoi4",
+    "meaning": "who (formal)",
+    "example": "誰人不知？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w068",
+    "word": "咁多",
+    "jyutping": "gam2 do1",
+    "meaning": "this much",
+    "example": "得咁多咋。",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w069",
+    "word": "幾多",
+    "jyutping": "gei2 do1",
+    "meaning": "how much / how many",
+    "example": "幾多錢？",
+    "category": "Pronouns"
+  },
+  {
+    "id": "w070",
     "word": "食",
     "jyutping": "sik6",
     "meaning": "to eat",
@@ -96,7 +560,7 @@
     "category": "Verbs"
   },
   {
-    "id": "w013",
+    "id": "w071",
     "word": "飲",
     "jyutping": "jam2",
     "meaning": "to drink",
@@ -104,7 +568,7 @@
     "category": "Verbs"
   },
   {
-    "id": "w014",
+    "id": "w072",
     "word": "行",
     "jyutping": "haang4",
     "meaning": "to walk",
@@ -112,7 +576,7 @@
     "category": "Verbs"
   },
   {
-    "id": "w015",
+    "id": "w073",
     "word": "坐",
     "jyutping": "co5",
     "meaning": "to sit",
@@ -120,7 +584,7 @@
     "category": "Verbs"
   },
   {
-    "id": "w016",
+    "id": "w074",
     "word": "睇",
     "jyutping": "tai2",
     "meaning": "to look / to watch",
@@ -128,7 +592,7 @@
     "category": "Verbs"
   },
   {
-    "id": "w017",
+    "id": "w075",
     "word": "聽",
     "jyutping": "ting1",
     "meaning": "to listen",
@@ -136,7 +600,7 @@
     "category": "Verbs"
   },
   {
-    "id": "w018",
+    "id": "w076",
     "word": "講",
     "jyutping": "gong2",
     "meaning": "to speak",
@@ -144,7 +608,7 @@
     "category": "Verbs"
   },
   {
-    "id": "w019",
+    "id": "w077",
     "word": "買",
     "jyutping": "maai5",
     "meaning": "to buy",
@@ -152,7 +616,7 @@
     "category": "Verbs"
   },
   {
-    "id": "w020",
+    "id": "w078",
     "word": "賣",
     "jyutping": "maai6",
     "meaning": "to sell",
@@ -160,7 +624,447 @@
     "category": "Verbs"
   },
   {
-    "id": "w021",
+    "id": "w079",
+    "word": "去",
+    "jyutping": "heoi3",
+    "meaning": "to go",
+    "example": "我去公司。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w080",
+    "word": "嚟",
+    "jyutping": "lai4",
+    "meaning": "to come",
+    "example": "佢嚟咗。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w081",
+    "word": "返",
+    "jyutping": "faan1",
+    "meaning": "to return / go back",
+    "example": "返屋企。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w082",
+    "word": "開",
+    "jyutping": "hoi1",
+    "meaning": "to open",
+    "example": "開門啦。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w083",
+    "word": "關",
+    "jyutping": "gwaan1",
+    "meaning": "to close",
+    "example": "關燈啦。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w084",
+    "word": "攞",
+    "jyutping": "lo2",
+    "meaning": "to take / get",
+    "example": "攞張紙嚟。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w085",
+    "word": "放",
+    "jyutping": "fong3",
+    "meaning": "to put / place",
+    "example": "放喺枱上。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w086",
+    "word": "揸",
+    "jyutping": "zaa1",
+    "meaning": "to drive / hold",
+    "example": "揸車去。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w087",
+    "word": "等",
+    "jyutping": "dang2",
+    "meaning": "to wait",
+    "example": "等我一阵。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w088",
+    "word": "搵",
+    "jyutping": "wan2",
+    "meaning": "to look for",
+    "example": "搵鎖匙。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w089",
+    "word": "畀",
+    "jyutping": "bei2",
+    "meaning": "to give",
+    "example": "畀支筆我。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w090",
+    "word": "攢",
+    "jyutping": "zaan2",
+    "meaning": "to save (money)",
+    "example": "攢錢買車。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w091",
+    "word": "寫",
+    "jyutping": "se2",
+    "meaning": "to write",
+    "example": "寫封信。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w092",
+    "word": "讀",
+    "jyutping": "duk6",
+    "meaning": "to read / study",
+    "example": "讀書。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w093",
+    "word": "做",
+    "jyutping": "zou6",
+    "meaning": "to do / make",
+    "example": "做嘢。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w094",
+    "word": "玩",
+    "jyutping": "waan2",
+    "meaning": "to play",
+    "example": "出去玩。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w095",
+    "word": "瞓",
+    "jyutping": "fan3",
+    "meaning": "to sleep",
+    "example": "瞓覺啦。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w096",
+    "word": "起身",
+    "jyutping": "hei2 san1",
+    "meaning": "to get up",
+    "example": "朝早起身。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w097",
+    "word": "沖涼",
+    "jyutping": "cung1 loeng4",
+    "meaning": "to shower",
+    "example": "沖涼瞓覺。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w098",
+    "word": "刷牙",
+    "jyutping": "caat3 ngaa4",
+    "meaning": "to brush teeth",
+    "example": "刷牙洗面。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w099",
+    "word": "煮",
+    "jyutping": "zyu2",
+    "meaning": "to cook",
+    "example": "煮飯。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w100",
+    "word": "切",
+    "jyutping": "cit3",
+    "meaning": "to cut",
+    "example": "切菜。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w101",
+    "word": "炒",
+    "jyutping": "caau2",
+    "meaning": "to stir-fry",
+    "example": "炒蛋。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w102",
+    "word": "煎",
+    "jyutping": "zin1",
+    "meaning": "to pan-fry",
+    "example": "煎魚。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w103",
+    "word": "吸",
+    "jyutping": "kap1",
+    "meaning": "to inhale / suck",
+    "example": "吸一口氣。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w104",
+    "word": "吹",
+    "jyutping": "ceoi1",
+    "meaning": "to blow",
+    "example": "吹蠟燭。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w105",
+    "word": "攙",
+    "jyutping": "caam1",
+    "meaning": "to mix",
+    "example": "攙匀啲。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w106",
+    "word": "扮",
+    "jyutping": "baan6",
+    "meaning": "to pretend / dress up",
+    "example": "扮嘢。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w107",
+    "word": "搵食",
+    "jyutping": "wan2 sik6",
+    "meaning": "to make a living",
+    "example": "搵食艱難。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w108",
+    "word": "幫手",
+    "jyutping": "bong1 sau2",
+    "meaning": "to help",
+    "example": "幫手搬嘢。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w109",
+    "word": "話",
+    "jyutping": "waa6",
+    "meaning": "to say / tell",
+    "example": "話我知。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w110",
+    "word": "問",
+    "jyutping": "man6",
+    "meaning": "to ask",
+    "example": "問清楚。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w111",
+    "word": "答",
+    "jyutping": "daap3",
+    "meaning": "to answer",
+    "example": "答問題。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w112",
+    "word": "認",
+    "jyutping": "jing6",
+    "meaning": "to recognize / admit",
+    "example": "認錯。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w113",
+    "word": "知",
+    "jyutping": "zi1",
+    "meaning": "to know",
+    "example": "我知咗。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w114",
+    "word": "估",
+    "jyutping": "gu2",
+    "meaning": "to guess",
+    "example": "你估下。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w115",
+    "word": "記",
+    "jyutping": "gei3",
+    "meaning": "to remember",
+    "example": "記住呀。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w116",
+    "word": "唔記得",
+    "jyutping": "m4 gei3 dak1",
+    "meaning": "to forget",
+    "example": "我唔記得咗。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w117",
+    "word": "想",
+    "jyutping": "soeng2",
+    "meaning": "to want / think",
+    "example": "我想去。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w118",
+    "word": "覺得",
+    "jyutping": "gok3 dak1",
+    "meaning": "to feel / think",
+    "example": "我覺得好。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w119",
+    "word": "愛",
+    "jyutping": "oi3",
+    "meaning": "to love",
+    "example": "我愛你。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w120",
+    "word": "恨",
+    "jyutping": "han6",
+    "meaning": "to long for",
+    "example": "好恨食。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w121",
+    "word": "嬲",
+    "jyutping": "nau1",
+    "meaning": "to be angry",
+    "example": "唔好嬲我。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w122",
+    "word": "驚",
+    "jyutping": "geng1",
+    "meaning": "to fear",
+    "example": "唔好驚。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w123",
+    "word": "笑",
+    "jyutping": "siu3",
+    "meaning": "to laugh / smile",
+    "example": "笑一笑。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w124",
+    "word": "喊",
+    "jyutping": "haam3",
+    "meaning": "to cry / shout",
+    "example": "唔好喊。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w125",
+    "word": "企",
+    "jyutping": "kei5",
+    "meaning": "to stand",
+    "example": "企喺度。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w126",
+    "word": "瞓低",
+    "jyutping": "fan3 dai1",
+    "meaning": "to lie down",
+    "example": "瞓低休息。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w127",
+    "word": "郁",
+    "jyutping": "juk1",
+    "meaning": "to move",
+    "example": "唔好郁。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w128",
+    "word": "跌",
+    "jyutping": "dit3",
+    "meaning": "to fall",
+    "example": "跌咗落嚟。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w129",
+    "word": "執",
+    "jyutping": "zap1",
+    "meaning": "to tidy / pick up",
+    "example": "執屋。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w130",
+    "word": "洗",
+    "jyutping": "sai2",
+    "meaning": "to wash",
+    "example": "洗手。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w131",
+    "word": "晾",
+    "jyutping": "long6",
+    "meaning": "to hang dry",
+    "example": "晾衫。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w132",
+    "word": "縫",
+    "jyutping": "fung4",
+    "meaning": "to sew",
+    "example": "縫衫。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w133",
+    "word": "車",
+    "jyutping": "ce1",
+    "meaning": "to cut (fabric) / car",
+    "example": "車布。",
+    "category": "Verbs"
+  },
+  {
+    "id": "w134",
     "word": "水",
     "jyutping": "seoi2",
     "meaning": "water",
@@ -168,7 +1072,7 @@
     "category": "Nouns"
   },
   {
-    "id": "w022",
+    "id": "w135",
     "word": "茶",
     "jyutping": "caa4",
     "meaning": "tea",
@@ -176,7 +1080,7 @@
     "category": "Nouns"
   },
   {
-    "id": "w023",
+    "id": "w136",
     "word": "飯",
     "jyutping": "faan6",
     "meaning": "rice / meal",
@@ -184,7 +1088,7 @@
     "category": "Nouns"
   },
   {
-    "id": "w024",
+    "id": "w137",
     "word": "錢",
     "jyutping": "cin4",
     "meaning": "money",
@@ -192,7 +1096,7 @@
     "category": "Nouns"
   },
   {
-    "id": "w025",
+    "id": "w138",
     "word": "時間",
     "jyutping": "si4 gaan3",
     "meaning": "time",
@@ -200,7 +1104,639 @@
     "category": "Nouns"
   },
   {
-    "id": "w026",
+    "id": "w139",
+    "word": "屋企",
+    "jyutping": "uk1 kei2",
+    "meaning": "home",
+    "example": "返屋企。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w140",
+    "word": "公司",
+    "jyutping": "gung1 si1",
+    "meaning": "company / office",
+    "example": "返公司。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w141",
+    "word": "學校",
+    "jyutping": "hok6 haau6",
+    "meaning": "school",
+    "example": "返學校。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w142",
+    "word": "火車",
+    "jyutping": "fo2 ce1",
+    "meaning": "train",
+    "example": "搭火車。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w143",
+    "word": "地鐵",
+    "jyutping": "dei6 tit3",
+    "meaning": "subway",
+    "example": "搭地鐵。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w144",
+    "word": "巴士",
+    "jyutping": "baa1 si2",
+    "meaning": "bus",
+    "example": "搭巴士。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w145",
+    "word": "飛機",
+    "jyutping": "fei1 gei1",
+    "meaning": "airplane",
+    "example": "坐飛機。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w146",
+    "word": "船",
+    "jyutping": "syun4",
+    "meaning": "boat / ship",
+    "example": "搭船。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w147",
+    "word": "單車",
+    "jyutping": "daan1 ce1",
+    "meaning": "bicycle",
+    "example": "踩單車。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w148",
+    "word": "路",
+    "jyutping": "lou6",
+    "meaning": "road",
+    "example": "行路。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w149",
+    "word": "街",
+    "jyutping": "gaai1",
+    "meaning": "street",
+    "example": "上街。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w150",
+    "word": "鋪頭",
+    "jyutping": "pou3 tau4",
+    "meaning": "shop",
+    "example": "去鋪頭。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w151",
+    "word": "市場",
+    "jyutping": "si5 coeng4",
+    "meaning": "market",
+    "example": "去市場。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w152",
+    "word": "餐廳",
+    "jyutping": "caan1 teng1",
+    "meaning": "restaurant",
+    "example": "去餐廳。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w153",
+    "word": "廚房",
+    "jyutping": "ceoi4 fong4",
+    "meaning": "kitchen",
+    "example": "喺廚房。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w154",
+    "word": "廁所",
+    "jyutping": "cak3 so2",
+    "meaning": "toilet",
+    "example": "去廁所。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w155",
+    "word": "房間",
+    "jyutping": "fong4 gaan1",
+    "meaning": "room",
+    "example": "入房間。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w156",
+    "word": "枱",
+    "jyutping": "toi4",
+    "meaning": "table",
+    "example": "喺枱上。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w157",
+    "word": "凳",
+    "jyutping": "dang3",
+    "meaning": "stool / chair",
+    "example": "坐凳。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w158",
+    "word": "床",
+    "jyutping": "cong4",
+    "meaning": "bed",
+    "example": "上床瞓。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w159",
+    "word": "窗",
+    "jyutping": "coeng1",
+    "meaning": "window",
+    "example": "開窗。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w160",
+    "word": "門",
+    "jyutping": "mun4",
+    "meaning": "door",
+    "example": "開門。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w161",
+    "word": "鎖匙",
+    "jyutping": "so2 si4",
+    "meaning": "key",
+    "example": "攞鎖匙。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w162",
+    "word": "電話",
+    "jyutping": "din6 waa6",
+    "meaning": "phone / telephone",
+    "example": "打電話。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w163",
+    "word": "手機",
+    "jyutping": "sau2 gei1",
+    "meaning": "mobile phone",
+    "example": "新手機。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w164",
+    "word": "電腦",
+    "jyutping": "din6 nou5",
+    "meaning": "computer",
+    "example": "用電腦。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w165",
+    "word": "書",
+    "jyutping": "syu1",
+    "meaning": "book",
+    "example": "睇書。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w166",
+    "word": "報紙",
+    "jyutping": "bou3 zi2",
+    "meaning": "newspaper",
+    "example": "睇報紙。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w167",
+    "word": "筆",
+    "jyutping": "bat1",
+    "meaning": "pen",
+    "example": "攞支筆。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w168",
+    "word": "紙",
+    "jyutping": "zi2",
+    "meaning": "paper",
+    "example": "張紙。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w169",
+    "word": "衫",
+    "jyutping": "saam1",
+    "meaning": "clothes",
+    "example": "買衫。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w170",
+    "word": "鞋",
+    "jyutping": "haai4",
+    "meaning": "shoes",
+    "example": "着鞋。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w171",
+    "word": "帽",
+    "jyutping": "mou6",
+    "meaning": "hat",
+    "example": "戴帽。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w172",
+    "word": "傘",
+    "jyutping": "saan3",
+    "meaning": "umbrella",
+    "example": "帶傘。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w173",
+    "word": "錶",
+    "jyutping": "biu2",
+    "meaning": "watch",
+    "example": "戴錶。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w174",
+    "word": "眼鏡",
+    "jyutping": "ngaan5 geng3",
+    "meaning": "glasses",
+    "example": "戴眼鏡。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w175",
+    "word": "嘢",
+    "jyutping": "je5",
+    "meaning": "thing",
+    "example": "呢啲嘢。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w176",
+    "word": "東西",
+    "jyutping": "dung1 sai1",
+    "meaning": "thing / stuff",
+    "example": "買東西。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w177",
+    "word": "食物",
+    "jyutping": "sik6 mat6",
+    "meaning": "food",
+    "example": "好食嘅食物。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w178",
+    "word": "菜",
+    "jyutping": "coi3",
+    "meaning": "vegetable / dish",
+    "example": "炒菜。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w179",
+    "word": "肉",
+    "jyutping": "juk6",
+    "meaning": "meat",
+    "example": "食肉。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w180",
+    "word": "魚",
+    "jyutping": "jyu4",
+    "meaning": "fish",
+    "example": "煎魚。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w181",
+    "word": "蛋",
+    "jyutping": "daan6",
+    "meaning": "egg",
+    "example": "食蛋。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w182",
+    "word": "奶",
+    "jyutping": "naai5",
+    "meaning": "milk",
+    "example": "飲奶。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w183",
+    "word": "咖啡",
+    "jyutping": "gaa3 fei1",
+    "meaning": "coffee",
+    "example": "飲咖啡。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w184",
+    "word": "果汁",
+    "jyutping": "gwo2 zap1",
+    "meaning": "juice",
+    "example": "飲果汁。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w185",
+    "word": "湯",
+    "jyutping": "tong1",
+    "meaning": "soup",
+    "example": "飲湯。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w186",
+    "word": "糖",
+    "jyutping": "tong4",
+    "meaning": "sugar / candy",
+    "example": "加糖。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w187",
+    "word": "鹽",
+    "jyutping": "jim4",
+    "meaning": "salt",
+    "example": "加鹽。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w188",
+    "word": "天",
+    "jyutping": "tin1",
+    "meaning": "sky / day",
+    "example": "今日天氣好。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w189",
+    "word": "地",
+    "jyutping": "dei6",
+    "meaning": "ground / earth",
+    "example": "喺地下。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w190",
+    "word": "山",
+    "jyutping": "saan1",
+    "meaning": "mountain",
+    "example": "爬山。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w191",
+    "word": "海",
+    "jyutping": "hoi2",
+    "meaning": "sea",
+    "example": "去海邊。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w192",
+    "word": "河",
+    "jyutping": "ho4",
+    "meaning": "river",
+    "example": "過河。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w193",
+    "word": "樹",
+    "jyutping": "syu6",
+    "meaning": "tree",
+    "example": "種樹。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w194",
+    "word": "花",
+    "jyutping": "faa1",
+    "meaning": "flower",
+    "example": "買花。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w195",
+    "word": "草",
+    "jyutping": "cou2",
+    "meaning": "grass",
+    "example": "草地。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w196",
+    "word": "太陽",
+    "jyutping": "taai3 joeng4",
+    "meaning": "sun",
+    "example": "太陽好大。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w197",
+    "word": "月亮",
+    "jyutping": "jyut6 loeng6",
+    "meaning": "moon",
+    "example": "月亮好靚。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w198",
+    "word": "星",
+    "jyutping": "sing1",
+    "meaning": "star",
+    "example": "睇星星。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w199",
+    "word": "雨",
+    "jyutping": "jyu5",
+    "meaning": "rain",
+    "example": "落雨。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w200",
+    "word": "風",
+    "jyutping": "fung1",
+    "meaning": "wind",
+    "example": "颳風。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w201",
+    "word": "雷",
+    "jyutping": "leoi4",
+    "meaning": "thunder",
+    "example": "打雷。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w202",
+    "word": "雪",
+    "jyutping": "syut3",
+    "meaning": "snow",
+    "example": "落雪。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w203",
+    "word": "雲",
+    "jyutping": "wan4",
+    "meaning": "cloud",
+    "example": "白雲。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w204",
+    "word": "工人",
+    "jyutping": "gung1 jan4",
+    "meaning": "worker",
+    "example": "搵工人。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w205",
+    "word": "老闆",
+    "jyutping": "lou5 baan2",
+    "meaning": "boss",
+    "example": "老闆唔喺度。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w206",
+    "word": "顧客",
+    "jyutping": "gu3 haak3",
+    "meaning": "customer",
+    "example": "顧客好多。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w207",
+    "word": "醫生",
+    "jyutping": "ji1 sang1",
+    "meaning": "doctor",
+    "example": "睇醫生。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w208",
+    "word": "護士",
+    "jyutping": "wu6 si6",
+    "meaning": "nurse",
+    "example": "護士幫手。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w209",
+    "word": "警察",
+    "jyutping": "ging2 caat3",
+    "meaning": "police",
+    "example": "搵警察。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w210",
+    "word": "消防員",
+    "jyutping": "siu1 fong4 jyun4",
+    "meaning": "firefighter",
+    "example": "消防員趕到。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w211",
+    "word": "司機",
+    "jyutping": "si1 gei1",
+    "meaning": "driver",
+    "example": "司機唔喺度。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w212",
+    "word": "乘客",
+    "jyutping": "sing4 haak3",
+    "meaning": "passenger",
+    "example": "乘客上車。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w213",
+    "word": "售票員",
+    "jyutping": "sau6 piu3 jyun4",
+    "meaning": "ticket seller",
+    "example": "搵售票員。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w214",
+    "word": "侍應",
+    "jyutping": "si6 jing3",
+    "meaning": "waiter",
+    "example": "叫侍應。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w215",
+    "word": "店員",
+    "jyutping": "dim3 jyun4",
+    "meaning": "shop assistant",
+    "example": "搵店員。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w216",
+    "word": "廚師",
+    "jyutping": "ceoi4 si1",
+    "meaning": "chef",
+    "example": "廚師煮嘢。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w217",
+    "word": "清潔工",
+    "jyutping": "cing1 git3 gung1",
+    "meaning": "cleaner",
+    "example": "清潔工打掃。",
+    "category": "Nouns"
+  },
+  {
+    "id": "w218",
     "word": "今日",
     "jyutping": "gam1 jat6",
     "meaning": "today",
@@ -208,7 +1744,7 @@
     "category": "Time"
   },
   {
-    "id": "w027",
+    "id": "w219",
     "word": "明天",
     "jyutping": "ming4 tin1",
     "meaning": "tomorrow",
@@ -216,7 +1752,7 @@
     "category": "Time"
   },
   {
-    "id": "w028",
+    "id": "w220",
     "word": "而家",
     "jyutping": "ji4 gaa1",
     "meaning": "now",
@@ -224,7 +1760,207 @@
     "category": "Time"
   },
   {
-    "id": "w029",
+    "id": "w221",
+    "word": "尋日",
+    "jyutping": "cam4 jat6",
+    "meaning": "yesterday",
+    "example": "尋日落雨。",
+    "category": "Time"
+  },
+  {
+    "id": "w222",
+    "word": "朝早",
+    "jyutping": "ziu1 zou2",
+    "meaning": "morning",
+    "example": "朝早起身。",
+    "category": "Time"
+  },
+  {
+    "id": "w223",
+    "word": "中午",
+    "jyutping": "zung1 ng5",
+    "meaning": "noon",
+    "example": "中午食飯。",
+    "category": "Time"
+  },
+  {
+    "id": "w224",
+    "word": "夜晚",
+    "jyutping": "je6 maan5",
+    "meaning": "night",
+    "example": "夜晚瞓覺。",
+    "category": "Time"
+  },
+  {
+    "id": "w225",
+    "word": "凌晨",
+    "jyutping": "ling4 san4",
+    "meaning": "early morning",
+    "example": "凌晨先瞓。",
+    "category": "Time"
+  },
+  {
+    "id": "w226",
+    "word": "星期",
+    "jyutping": "sing1 kei4",
+    "meaning": "week",
+    "example": "下星期。",
+    "category": "Time"
+  },
+  {
+    "id": "w227",
+    "word": "禮拜",
+    "jyutping": "lai5 baai3",
+    "meaning": "week",
+    "example": "呢個禮拜。",
+    "category": "Time"
+  },
+  {
+    "id": "w228",
+    "word": "周末",
+    "jyutping": "zau1 mut6",
+    "meaning": "weekend",
+    "example": "周末去玩。",
+    "category": "Time"
+  },
+  {
+    "id": "w229",
+    "word": "個月",
+    "jyutping": "go3 jyut6",
+    "meaning": "month",
+    "example": "三個月。",
+    "category": "Time"
+  },
+  {
+    "id": "w230",
+    "word": "年",
+    "jyutping": "nin4",
+    "meaning": "year",
+    "example": "新年。",
+    "category": "Time"
+  },
+  {
+    "id": "w231",
+    "word": "鐘",
+    "jyutping": "zung1",
+    "meaning": "hour / o'clock",
+    "example": "三點鐘。",
+    "category": "Time"
+  },
+  {
+    "id": "w232",
+    "word": "分鐘",
+    "jyutping": "fan1 zung1",
+    "meaning": "minute",
+    "example": "等五分鐘。",
+    "category": "Time"
+  },
+  {
+    "id": "w233",
+    "word": "秒",
+    "jyutping": "miu5",
+    "meaning": "second",
+    "example": "十秒。",
+    "category": "Time"
+  },
+  {
+    "id": "w234",
+    "word": "早",
+    "jyutping": "zou2",
+    "meaning": "early",
+    "example": "早啲嚟。",
+    "category": "Time"
+  },
+  {
+    "id": "w235",
+    "word": "遲",
+    "jyutping": "ci4",
+    "meaning": "late",
+    "example": "遲咗。",
+    "category": "Time"
+  },
+  {
+    "id": "w236",
+    "word": "快",
+    "jyutping": "faai3",
+    "meaning": "fast / soon",
+    "example": "快啲走。",
+    "category": "Time"
+  },
+  {
+    "id": "w237",
+    "word": "慢",
+    "jyutping": "maan6",
+    "meaning": "slow",
+    "example": "慢啲講。",
+    "category": "Time"
+  },
+  {
+    "id": "w238",
+    "word": "一陣",
+    "jyutping": "jat1 zan6",
+    "meaning": "a while",
+    "example": "等一陣。",
+    "category": "Time"
+  },
+  {
+    "id": "w239",
+    "word": "頭先",
+    "jyutping": "tau4 sin1",
+    "meaning": "just now",
+    "example": "頭先嚟過。",
+    "category": "Time"
+  },
+  {
+    "id": "w240",
+    "word": "跟住",
+    "jyutping": "gan1 zyu6",
+    "meaning": "next / after",
+    "example": "跟住點？",
+    "category": "Time"
+  },
+  {
+    "id": "w241",
+    "word": "最後",
+    "jyutping": "zeoi3 hau6",
+    "meaning": "last / finally",
+    "example": "最後一個。",
+    "category": "Time"
+  },
+  {
+    "id": "w242",
+    "word": "開始",
+    "jyutping": "hoi1 ci2",
+    "meaning": "begin / start",
+    "example": "開始啦。",
+    "category": "Time"
+  },
+  {
+    "id": "w243",
+    "word": "結束",
+    "jyutping": "git3 cuk1",
+    "meaning": "end",
+    "example": "結束咗。",
+    "category": "Time"
+  },
+  {
+    "id": "w244",
+    "word": "曾經",
+    "jyutping": "cang4 ging1",
+    "meaning": "once / ever",
+    "example": "我曾經去過。",
+    "category": "Time"
+  },
+  {
+    "id": "w245",
+    "word": "將會",
+    "jyutping": "zoeng1 wui5",
+    "meaning": "will / future",
+    "example": "將會落雨。",
+    "category": "Time"
+  },
+  {
+    "id": "w246",
     "word": "朋友",
     "jyutping": "pang4 jau5",
     "meaning": "friend",
@@ -232,11 +1968,1235 @@
     "category": "People"
   },
   {
-    "id": "w030",
+    "id": "w247",
     "word": "學生",
     "jyutping": "hok6 saang1",
     "meaning": "student",
     "example": "我係學生。",
     "category": "People"
+  },
+  {
+    "id": "w248",
+    "word": "老師",
+    "jyutping": "lou5 si1",
+    "meaning": "teacher",
+    "example": "問老師。",
+    "category": "People"
+  },
+  {
+    "id": "w249",
+    "word": "阿媽",
+    "jyutping": "aa3 maa1",
+    "meaning": "mom",
+    "example": "阿媽煮飯。",
+    "category": "People"
+  },
+  {
+    "id": "w250",
+    "word": "阿爸",
+    "jyutping": "aa3 baa1",
+    "meaning": "dad",
+    "example": "阿爸返工。",
+    "category": "People"
+  },
+  {
+    "id": "w251",
+    "word": "阿哥",
+    "jyutping": "aa3 go1",
+    "meaning": "older brother",
+    "example": "阿哥幫手。",
+    "category": "People"
+  },
+  {
+    "id": "w252",
+    "word": "阿妹",
+    "jyutping": "aa3 mui6",
+    "meaning": "younger sister",
+    "example": "阿妹讀書。",
+    "category": "People"
+  },
+  {
+    "id": "w253",
+    "word": "阿姐",
+    "jyutping": "aa3 ze2",
+    "meaning": "older sister",
+    "example": "阿姐買嘢。",
+    "category": "People"
+  },
+  {
+    "id": "w254",
+    "word": "阿弟",
+    "jyutping": "aa3 dai6",
+    "meaning": "younger brother",
+    "example": "阿弟好玩。",
+    "category": "People"
+  },
+  {
+    "id": "w255",
+    "word": "爺爺",
+    "jyutping": "je4 je4",
+    "meaning": "grandfather",
+    "example": "爺爺喺屋企。",
+    "category": "People"
+  },
+  {
+    "id": "w256",
+    "word": "嫲嫲",
+    "jyutping": "maa4 maa4",
+    "meaning": "grandmother",
+    "example": "嫲嫲煲湯。",
+    "category": "People"
+  },
+  {
+    "id": "w257",
+    "word": "公公",
+    "jyutping": "gung1 gung1",
+    "meaning": "grandfather (maternal)",
+    "example": "公公嚟咗。",
+    "category": "People"
+  },
+  {
+    "id": "w258",
+    "word": "婆婆",
+    "jyutping": "po4 po4",
+    "meaning": "grandmother (maternal)",
+    "example": "婆婆好靚。",
+    "category": "People"
+  },
+  {
+    "id": "w259",
+    "word": "仔",
+    "jyutping": "zai2",
+    "meaning": "son / boy",
+    "example": "佢係我仔。",
+    "category": "People"
+  },
+  {
+    "id": "w260",
+    "word": "女",
+    "jyutping": "neoi5",
+    "meaning": "daughter / girl",
+    "example": "佢係我女。",
+    "category": "People"
+  },
+  {
+    "id": "w261",
+    "word": "男朋友",
+    "jyutping": "naam4 pang4 jau5",
+    "meaning": "boyfriend",
+    "example": "佢男朋友。",
+    "category": "People"
+  },
+  {
+    "id": "w262",
+    "word": "女朋友",
+    "jyutping": "neoi5 pang4 jau5",
+    "meaning": "girlfriend",
+    "example": "佢女朋友。",
+    "category": "People"
+  },
+  {
+    "id": "w263",
+    "word": "夫妻",
+    "jyutping": "fu1 cai1",
+    "meaning": "husband and wife",
+    "example": "夫妻倆。",
+    "category": "People"
+  },
+  {
+    "id": "w264",
+    "word": "老公",
+    "jyutping": "lou5 gung1",
+    "meaning": "husband",
+    "example": "我老公。",
+    "category": "People"
+  },
+  {
+    "id": "w265",
+    "word": "老婆",
+    "jyutping": "lou5 po4",
+    "meaning": "wife",
+    "example": "我老婆。",
+    "category": "People"
+  },
+  {
+    "id": "w266",
+    "word": "同事",
+    "jyutping": "tung4 si6",
+    "meaning": "colleague",
+    "example": "公司同事。",
+    "category": "People"
+  },
+  {
+    "id": "w267",
+    "word": "同學",
+    "jyutping": "tung4 hok6",
+    "meaning": "classmate",
+    "example": "學校同學。",
+    "category": "People"
+  },
+  {
+    "id": "w268",
+    "word": "鄰居",
+    "jyutping": "leoi4 geoi1",
+    "meaning": "neighbor",
+    "example": "隔籬鄰居。",
+    "category": "People"
+  },
+  {
+    "id": "w269",
+    "word": "壞",
+    "jyutping": "waai6",
+    "meaning": "bad",
+    "example": "壞咗。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w270",
+    "word": "大",
+    "jyutping": "daai6",
+    "meaning": "big",
+    "example": "好大。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w271",
+    "word": "細",
+    "jyutping": "sai3",
+    "meaning": "small",
+    "example": "好細。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w272",
+    "word": "高",
+    "jyutping": "gou1",
+    "meaning": "tall / high",
+    "example": "好高。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w273",
+    "word": "矮",
+    "jyutping": "ngai2",
+    "meaning": "short (height)",
+    "example": "好矮。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w274",
+    "word": "長",
+    "jyutping": "coeng4",
+    "meaning": "long",
+    "example": "好長。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w275",
+    "word": "短",
+    "jyutping": "dyun2",
+    "meaning": "short (length)",
+    "example": "好短。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w276",
+    "word": "肥",
+    "jyutping": "fei4",
+    "meaning": "fat",
+    "example": "好肥。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w277",
+    "word": "瘦",
+    "jyutping": "sau3",
+    "meaning": "thin",
+    "example": "好瘦。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w278",
+    "word": "靚",
+    "jyutping": "leng3",
+    "meaning": "beautiful / pretty",
+    "example": "好靚。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w279",
+    "word": "醜",
+    "jyutping": "cau2",
+    "meaning": "ugly",
+    "example": "好醜。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w280",
+    "word": "新",
+    "jyutping": "san1",
+    "meaning": "new",
+    "example": "好新。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w281",
+    "word": "舊",
+    "jyutping": "gau6",
+    "meaning": "old",
+    "example": "好舊。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w282",
+    "word": "貴",
+    "jyutping": "gwai3",
+    "meaning": "expensive",
+    "example": "好貴。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w283",
+    "word": "平",
+    "jyutping": "peng4",
+    "meaning": "cheap",
+    "example": "好平。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w284",
+    "word": "熱",
+    "jyutping": "jit6",
+    "meaning": "hot",
+    "example": "好熱。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w285",
+    "word": "凍",
+    "jyutping": "dung3",
+    "meaning": "cold",
+    "example": "好凍。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w286",
+    "word": "暖",
+    "jyutping": "nyun5",
+    "meaning": "warm",
+    "example": "好暖。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w287",
+    "word": "涼",
+    "jyutping": "loeng4",
+    "meaning": "cool",
+    "example": "好涼。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w288",
+    "word": "乾",
+    "jyutping": "gon1",
+    "meaning": "dry",
+    "example": "好乾。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w289",
+    "word": "濕",
+    "jyutping": "sap1",
+    "meaning": "wet",
+    "example": "好濕。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w290",
+    "word": "多",
+    "jyutping": "do1",
+    "meaning": "many / much",
+    "example": "好多。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w291",
+    "word": "少",
+    "jyutping": "siu2",
+    "meaning": "few / little",
+    "example": "好少。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w292",
+    "word": "重",
+    "jyutping": "cung5",
+    "meaning": "heavy",
+    "example": "好重。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w293",
+    "word": "輕",
+    "jyutping": "heng1",
+    "meaning": "light",
+    "example": "好輕。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w294",
+    "word": "硬的",
+    "jyutping": "ngaang6 dik1",
+    "meaning": "hard",
+    "example": "硬的。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w295",
+    "word": "軟",
+    "jyutping": "jyun5",
+    "meaning": "soft",
+    "example": "好軟。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w296",
+    "word": "圓",
+    "jyutping": "jyun4",
+    "meaning": "round",
+    "example": "好圓。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w297",
+    "word": "方",
+    "jyutping": "fong1",
+    "meaning": "square",
+    "example": "好方。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w298",
+    "word": "紅",
+    "jyutping": "hung4",
+    "meaning": "red",
+    "example": "紅色。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w299",
+    "word": "藍",
+    "jyutping": "laam4",
+    "meaning": "blue",
+    "example": "藍色。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w300",
+    "word": "綠",
+    "jyutping": "luk6",
+    "meaning": "green",
+    "example": "綠色。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w301",
+    "word": "黃",
+    "jyutping": "wong4",
+    "meaning": "yellow",
+    "example": "黃色。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w302",
+    "word": "黑",
+    "jyutping": "hak1",
+    "meaning": "black",
+    "example": "黑色。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w303",
+    "word": "白",
+    "jyutping": "baak6",
+    "meaning": "white",
+    "example": "白色。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w304",
+    "word": "好人",
+    "jyutping": "hou2 jan4",
+    "meaning": "good person",
+    "example": "佢係好人。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w305",
+    "word": "開心",
+    "jyutping": "hoi1 sam1",
+    "meaning": "happy",
+    "example": "好開心。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w306",
+    "word": "唔開心",
+    "jyutping": "m4 hoi1 sam1",
+    "meaning": "unhappy",
+    "example": "唔好唔開心。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w307",
+    "word": "肚餓",
+    "jyutping": "tou5 ngo6",
+    "meaning": "hungry",
+    "example": "我肚餓。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w308",
+    "word": "口渴",
+    "jyutping": "hau2 hut3",
+    "meaning": "thirsty",
+    "example": "我口渴。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w309",
+    "word": "攰",
+    "jyutping": "gui6",
+    "meaning": "tired",
+    "example": "我好攰。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w310",
+    "word": "精神",
+    "jyutping": "zing1 san4",
+    "meaning": "energetic",
+    "example": "今日好精神。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w311",
+    "word": "零",
+    "jyutping": "ling4",
+    "meaning": "zero",
+    "example": "零。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w312",
+    "word": "一",
+    "jyutping": "jat1",
+    "meaning": "one",
+    "example": "一個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w313",
+    "word": "二",
+    "jyutping": "ji6",
+    "meaning": "two",
+    "example": "兩個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w314",
+    "word": "三",
+    "jyutping": "saam1",
+    "meaning": "three",
+    "example": "三個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w315",
+    "word": "四",
+    "jyutping": "sei3",
+    "meaning": "four",
+    "example": "四個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w316",
+    "word": "五",
+    "jyutping": "ng5",
+    "meaning": "five",
+    "example": "五個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w317",
+    "word": "六",
+    "jyutping": "luk6",
+    "meaning": "six",
+    "example": "六個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w318",
+    "word": "七",
+    "jyutping": "cat1",
+    "meaning": "seven",
+    "example": "七個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w319",
+    "word": "八",
+    "jyutping": "baat3",
+    "meaning": "eight",
+    "example": "八個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w320",
+    "word": "九",
+    "jyutping": "gau2",
+    "meaning": "nine",
+    "example": "九個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w321",
+    "word": "十",
+    "jyutping": "sap6",
+    "meaning": "ten",
+    "example": "十個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w322",
+    "word": "十一",
+    "jyutping": "sap6 jat1",
+    "meaning": "eleven",
+    "example": "十一個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w323",
+    "word": "十二",
+    "jyutping": "sap6 ji6",
+    "meaning": "twelve",
+    "example": "十二個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w324",
+    "word": "二十",
+    "jyutping": "ji6 sap6",
+    "meaning": "twenty",
+    "example": "二十個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w325",
+    "word": "三十",
+    "jyutping": "saam1 sap6",
+    "meaning": "thirty",
+    "example": "三十個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w326",
+    "word": "一百",
+    "jyutping": "jat1 baak3",
+    "meaning": "one hundred",
+    "example": "一百蚊。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w327",
+    "word": "一千",
+    "jyutping": "jat1 cin1",
+    "meaning": "one thousand",
+    "example": "一千蚊。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w328",
+    "word": "第一",
+    "jyutping": "dai6 jat1",
+    "meaning": "first",
+    "example": "第一名。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w329",
+    "word": "號",
+    "jyutping": "hou6",
+    "meaning": "number / date",
+    "example": "幾號？",
+    "category": "Numbers"
+  },
+  {
+    "id": "w330",
+    "word": "半",
+    "jyutping": "bun3",
+    "meaning": "half",
+    "example": "半個。",
+    "category": "Numbers"
+  },
+  {
+    "id": "w331",
+    "word": "奶茶",
+    "jyutping": "naai5 caa4",
+    "meaning": "milk tea",
+    "example": "要杯奶茶。",
+    "category": "Food"
+  },
+  {
+    "id": "w332",
+    "word": "蛋撻",
+    "jyutping": "daan6 taat3",
+    "meaning": "egg tart",
+    "example": "食個蛋撻。",
+    "category": "Food"
+  },
+  {
+    "id": "w333",
+    "word": "菠蘿油",
+    "jyutping": "bo1 lo4 jau4",
+    "meaning": "pineapple bun with butter",
+    "example": "食菠蘿油。",
+    "category": "Food"
+  },
+  {
+    "id": "w334",
+    "word": "叉燒",
+    "jyutping": "caa1 siu1",
+    "meaning": "barbecued pork",
+    "example": "叉燒飯。",
+    "category": "Food"
+  },
+  {
+    "id": "w335",
+    "word": "燒臘",
+    "jyutping": "siu1 laap6",
+    "meaning": "roasted meat",
+    "example": "買燒臘。",
+    "category": "Food"
+  },
+  {
+    "id": "w336",
+    "word": "雲吞",
+    "jyutping": "wan4 tan1",
+    "meaning": "wonton",
+    "example": "食雲吞。",
+    "category": "Food"
+  },
+  {
+    "id": "w337",
+    "word": "粥",
+    "jyutping": "zuk1",
+    "meaning": "congee",
+    "example": "飲粥。",
+    "category": "Food"
+  },
+  {
+    "id": "w338",
+    "word": "粉",
+    "jyutping": "fan2",
+    "meaning": "noodles (rice flour)",
+    "example": "食粉。",
+    "category": "Food"
+  },
+  {
+    "id": "w339",
+    "word": "麵",
+    "jyutping": "min6",
+    "meaning": "noodles",
+    "example": "食麵。",
+    "category": "Food"
+  },
+  {
+    "id": "w340",
+    "word": "飯盒",
+    "jyutping": "faan6 hap6",
+    "meaning": "boxed meal",
+    "example": "買飯盒。",
+    "category": "Food"
+  },
+  {
+    "id": "w341",
+    "word": "壽司",
+    "jyutping": "sau6 si1",
+    "meaning": "sushi",
+    "example": "食壽司。",
+    "category": "Food"
+  },
+  {
+    "id": "w342",
+    "word": "漢堡",
+    "jyutping": "hon3 bou2",
+    "meaning": "hamburger",
+    "example": "食漢堡。",
+    "category": "Food"
+  },
+  {
+    "id": "w343",
+    "word": "薯條",
+    "jyutping": "syu4 tiu4",
+    "meaning": "fries",
+    "example": "食薯條。",
+    "category": "Food"
+  },
+  {
+    "id": "w344",
+    "word": " Pizza",
+    "jyutping": "pei1 saa1",
+    "meaning": "pizza",
+    "example": "食 Pizza。",
+    "category": "Food"
+  },
+  {
+    "id": "w345",
+    "word": "蛋糕",
+    "jyutping": "daan6 gou1",
+    "meaning": "cake",
+    "example": "食蛋糕。",
+    "category": "Food"
+  },
+  {
+    "id": "w346",
+    "word": "朱古力",
+    "jyutping": "zyu1 gu2 lik1",
+    "meaning": "chocolate",
+    "example": "食朱古力。",
+    "category": "Food"
+  },
+  {
+    "id": "w347",
+    "word": "雪糕",
+    "jyutping": "syut3 gou1",
+    "meaning": "ice cream",
+    "example": "食雪糕。",
+    "category": "Food"
+  },
+  {
+    "id": "w348",
+    "word": "汽水",
+    "jyutping": "hei3 seoi2",
+    "meaning": "soft drink",
+    "example": "飲汽水。",
+    "category": "Food"
+  },
+  {
+    "id": "w349",
+    "word": "啤酒",
+    "jyutping": "be1 zau2",
+    "meaning": "beer",
+    "example": "飲啤酒。",
+    "category": "Food"
+  },
+  {
+    "id": "w350",
+    "word": "尖沙咀",
+    "jyutping": "zim1 saa1 zeoi2",
+    "meaning": "Tsim Sha Tsui",
+    "example": "去尖沙咀。",
+    "category": "Places"
+  },
+  {
+    "id": "w351",
+    "word": "旺角",
+    "jyutping": "wong6 gok3",
+    "meaning": "Mong Kok",
+    "example": "去旺角。",
+    "category": "Places"
+  },
+  {
+    "id": "w352",
+    "word": "中環",
+    "jyutping": "zung1 waan4",
+    "meaning": "Central",
+    "example": "去中環。",
+    "category": "Places"
+  },
+  {
+    "id": "w353",
+    "word": "銅鑼灣",
+    "jyutping": "tung4 lo4 waan1",
+    "meaning": "Causeway Bay",
+    "example": "去銅鑼灣。",
+    "category": "Places"
+  },
+  {
+    "id": "w354",
+    "word": "荃灣",
+    "jyutping": "cyun4 waan1",
+    "meaning": "Tsuen Wan",
+    "example": "坐荃灣線。",
+    "category": "Places"
+  },
+  {
+    "id": "w355",
+    "word": "車站",
+    "jyutping": "ce1 zaam6",
+    "meaning": "station",
+    "example": "去車站。",
+    "category": "Places"
+  },
+  {
+    "id": "w356",
+    "word": "月台",
+    "jyutping": "jyut6 toi4",
+    "meaning": "platform",
+    "example": "三號月台。",
+    "category": "Places"
+  },
+  {
+    "id": "w357",
+    "word": "機場",
+    "jyutping": "gei1 coeng4",
+    "meaning": "airport",
+    "example": "去機場。",
+    "category": "Places"
+  },
+  {
+    "id": "w358",
+    "word": "酒店",
+    "jyutping": "zau2 dim3",
+    "meaning": "hotel",
+    "example": "住酒店。",
+    "category": "Places"
+  },
+  {
+    "id": "w359",
+    "word": "銀行",
+    "jyutping": "ngan4 hong4",
+    "meaning": "bank",
+    "example": "去銀行。",
+    "category": "Places"
+  },
+  {
+    "id": "w360",
+    "word": "郵局",
+    "jyutping": "jau4 guk6",
+    "meaning": "post office",
+    "example": "去郵局。",
+    "category": "Places"
+  },
+  {
+    "id": "w361",
+    "word": "醫院",
+    "jyutping": "ji1 jyun2",
+    "meaning": "hospital",
+    "example": "去醫院。",
+    "category": "Places"
+  },
+  {
+    "id": "w362",
+    "word": "公園",
+    "jyutping": "gung1 jyun2",
+    "meaning": "park",
+    "example": "去公園。",
+    "category": "Places"
+  },
+  {
+    "id": "w363",
+    "word": "戲院",
+    "jyutping": "hei3 jyun2",
+    "meaning": "cinema",
+    "example": "去戲院。",
+    "category": "Places"
+  },
+  {
+    "id": "w364",
+    "word": "圖書館",
+    "jyutping": "tou4 syu1 gun2",
+    "meaning": "library",
+    "example": "去圖書館。",
+    "category": "Places"
+  },
+  {
+    "id": "w365",
+    "word": "游泳池",
+    "jyutping": "jau4 wing6 ci4",
+    "meaning": "swimming pool",
+    "example": "去游泳池。",
+    "category": "Places"
+  },
+  {
+    "id": "w366",
+    "word": "售票處",
+    "jyutping": "sau6 piu3 cyu3",
+    "meaning": "ticket office",
+    "example": "去售票處。",
+    "category": "Places"
+  },
+  {
+    "id": "w367",
+    "word": "八達通",
+    "jyutping": "baat3 daat6 tung1",
+    "meaning": "Octopus card",
+    "example": "用八達通。",
+    "category": "Places"
+  },
+  {
+    "id": "w368",
+    "word": "的士",
+    "jyutping": "dik1 si2",
+    "meaning": "taxi",
+    "example": "打的士。",
+    "category": "Places"
+  },
+  {
+    "id": "w369",
+    "word": "小巴",
+    "jyutping": "siu2 baa1",
+    "meaning": "minibus",
+    "example": "搭小巴。",
+    "category": "Places"
+  },
+  {
+    "id": "w370",
+    "word": "咩事",
+    "jyutping": "me1 si6",
+    "meaning": "what's wrong / what happened",
+    "example": "咩事呀？",
+    "category": "Questions"
+  },
+  {
+    "id": "w371",
+    "word": "點算",
+    "jyutping": "dim2 syun3",
+    "meaning": "what to do",
+    "example": "點算好？",
+    "category": "Questions"
+  },
+  {
+    "id": "w372",
+    "word": "有冇",
+    "jyutping": "jau5 mou5",
+    "meaning": "have or not",
+    "example": "有冇時間？",
+    "category": "Questions"
+  },
+  {
+    "id": "w373",
+    "word": "得唔得",
+    "jyutping": "dak1 m4 dak1",
+    "meaning": "okay or not",
+    "example": "得唔得？",
+    "category": "Questions"
+  },
+  {
+    "id": "w374",
+    "word": "好唔好",
+    "jyutping": "hou2 m4 hou2",
+    "meaning": "good or not",
+    "example": "好唔好？",
+    "category": "Questions"
+  },
+  {
+    "id": "w375",
+    "word": "去邊",
+    "jyutping": "heoi3 bin1",
+    "meaning": "where to",
+    "example": "你去邊？",
+    "category": "Questions"
+  },
+  {
+    "id": "w376",
+    "word": "做咩",
+    "jyutping": "zou6 me1",
+    "meaning": "why / what for",
+    "example": "做咩呀？",
+    "category": "Questions"
+  },
+  {
+    "id": "w377",
+    "word": "點解呀",
+    "jyutping": "dim2 gaai2 aa3",
+    "meaning": "why",
+    "example": "點解呀？",
+    "category": "Questions"
+  },
+  {
+    "id": "w378",
+    "word": "幾多錢呀",
+    "jyutping": "gei2 do1 cin4 aa3",
+    "meaning": "how much",
+    "example": "幾多錢呀？",
+    "category": "Questions"
+  },
+  {
+    "id": "w379",
+    "word": "唔係喎",
+    "jyutping": "m4 hai6 wo3",
+    "meaning": "no, it isn't",
+    "example": "唔係喎。",
+    "category": "Questions"
+  },
+  {
+    "id": "w380",
+    "word": "真嘅",
+    "jyutping": "zan1 ge3",
+    "meaning": "really / true",
+    "example": "真嘅？",
+    "category": "Questions"
+  },
+  {
+    "id": "w381",
+    "word": "肯定",
+    "jyutping": "hang2 ding6",
+    "meaning": "definitely",
+    "example": "肯定係。",
+    "category": "Questions"
+  },
+  {
+    "id": "w382",
+    "word": "可能",
+    "jyutping": "ho2 nang4",
+    "meaning": "maybe",
+    "example": "可能會。",
+    "category": "Questions"
+  },
+  {
+    "id": "w383",
+    "word": "或者",
+    "jyutping": "waak6 ze2",
+    "meaning": "or / perhaps",
+    "example": "或者啦。",
+    "category": "Questions"
+  },
+  {
+    "id": "w384",
+    "word": "大概",
+    "jyutping": "daai6 koi3",
+    "meaning": "probably",
+    "example": "大概咁。",
+    "category": "Questions"
+  },
+  {
+    "id": "w385",
+    "word": "唔知",
+    "jyutping": "m4 zi1",
+    "meaning": "don't know",
+    "example": "我唔知。",
+    "category": "Questions"
+  },
+  {
+    "id": "w386",
+    "word": "知啦",
+    "jyutping": "zi1 laa1",
+    "meaning": "I know",
+    "example": "知啦知啦。",
+    "category": "Questions"
+  },
+  {
+    "id": "w387",
+    "word": "明白了",
+    "jyutping": "ming4 baak6 liu5",
+    "meaning": "understood",
+    "example": "明白了。",
+    "category": "Questions"
+  },
+  {
+    "id": "w388",
+    "word": "唔明白",
+    "jyutping": "m4 ming4 baak6",
+    "meaning": "don't understand",
+    "example": "我唔明白。",
+    "category": "Questions"
+  },
+  {
+    "id": "w389",
+    "word": "悲傷",
+    "jyutping": "bei1 soeng1",
+    "meaning": "sad",
+    "example": "好悲傷。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w390",
+    "word": "憤怒",
+    "jyutping": "fan5 nou6",
+    "meaning": "angry",
+    "example": "好憤怒。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w391",
+    "word": "害怕",
+    "jyutping": "hoi3 pa3",
+    "meaning": "afraid",
+    "example": "我害怕。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w392",
+    "word": "緊張",
+    "jyutping": "gan2 zoeng1",
+    "meaning": "nervous",
+    "example": "好緊張。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w393",
+    "word": "放鬆",
+    "jyutping": "fong3 sung1",
+    "meaning": "relaxed",
+    "example": "放鬆啲。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w394",
+    "word": "聰明",
+    "jyutping": "cung1 ming4",
+    "meaning": "smart",
+    "example": "好聰明。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w395",
+    "word": "愚蠢",
+    "jyutping": "jyu4 ceon2",
+    "meaning": "stupid",
+    "example": "好愚蠢。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w396",
+    "word": "勤力",
+    "jyutping": "kan4 lik6",
+    "meaning": "hardworking",
+    "example": "好勤力。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w397",
+    "word": "懶",
+    "jyutping": "laan5",
+    "meaning": "lazy",
+    "example": "好懶。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w398",
+    "word": "誠實",
+    "jyutping": "sing4 sat6",
+    "meaning": "honest",
+    "example": "好誠實。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w399",
+    "word": "幽默",
+    "jyutping": "jau1 muk6",
+    "meaning": "humorous",
+    "example": "好幽默。",
+    "category": "Adjectives"
+  },
+  {
+    "id": "w400",
+    "word": "慷慨",
+    "jyutping": "hong2 koi3",
+    "meaning": "generous",
+    "example": "好慷慨。",
+    "category": "Adjectives"
   }
 ]

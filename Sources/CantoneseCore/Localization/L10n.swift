@@ -159,14 +159,19 @@ public struct Strings {
     /// future categories remain displayable without a mapping here.
     public func categoryName(_ key: String) -> String {
         switch key {
-        case "Greetings": return pick("问候语", "問候語", "Greetings")
-        case "Basics":    return pick("基础", "基礎", "Basics")
-        case "Pronouns":  return pick("代词", "代詞", "Pronouns")
-        case "Verbs":     return pick("动词", "動詞", "Verbs")
-        case "Nouns":     return pick("名词", "名詞", "Nouns")
-        case "Time":      return pick("时间", "時間", "Time")
-        case "People":    return pick("人物", "人物", "People")
-        default:          return key
+        case "Greetings":   return pick("问候语", "問候語", "Greetings")
+        case "Basics":      return pick("基础", "基礎", "Basics")
+        case "Pronouns":    return pick("代词", "代詞", "Pronouns")
+        case "Verbs":       return pick("动词", "動詞", "Verbs")
+        case "Nouns":       return pick("名词", "名詞", "Nouns")
+        case "Time":        return pick("时间", "時間", "Time")
+        case "People":      return pick("人物", "人物", "People")
+        case "Adjectives":  return pick("形容词", "形容詞", "Adjectives")
+        case "Numbers":     return pick("数字", "數字", "Numbers")
+        case "Food":        return pick("饮食", "飲食", "Food")
+        case "Places":      return pick("地点", "地點", "Places")
+        case "Questions":   return pick("常用问句", "常用問句", "Questions")
+        default:            return key
         }
     }
 
