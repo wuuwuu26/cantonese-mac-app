@@ -41,10 +41,11 @@ enum AIConfigStore {
 
 /// An editable settings panel bound to `UserDefaults`.
 ///
-/// Uses `@AppStorage` so each field persists automatically as the user types.
-/// A 「恢复默认」 button clears the keys so ``AIConfig`` defaults apply again.
-/// Provider presets pre-fill the address and model so a new user only pastes
-/// their own key.
+/// Uses a plain `ScrollView` + `GroupBox` layout (not `Form`) so it looks
+/// correct both in the macOS Settings scene and as a regular tab in the main
+/// window: content fills the tab width, stays left-aligned, and every row uses
+/// the same `LabeledContent` style. A 「恢复默认」 button clears the keys so
+/// ``AIConfig`` defaults apply again. Provider presets pre-fill address/model.
 struct SettingsView: View {
     /// Bound directly to the same key `AppLanguage.current` reads, so a change
     /// takes effect immediately across all views without extra plumbing.
@@ -57,77 +58,108 @@ struct SettingsView: View {
     /// the picker reflects a value typed manually or restored from defaults.
     @State private var selectedProvider: AIProvider = AIProvider.match(baseURL: AIConfig().baseURL)
 
+    private let fieldWidth: CGFloat = 340
+
     var body: some View {
-        Form {
-            Section {
-                Picker(L10n.current.settingsLanguage, selection: $languageRaw) {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                languageCard
+                providerCard
+                aiConfigCard
+                resetRow
+            }
+            .padding(20)
+            .frame(maxWidth: 760, alignment: .leading)
+        }
+        .navigationTitle(L10n.current.settingsTitle)
+    }
+
+    // MARK: - Cards
+
+    private var languageCard: some View {
+        GroupBox {
+            LabeledContent(L10n.current.settingsLanguage) {
+                Picker("", selection: $languageRaw) {
                     ForEach(AppLanguage.allCases) { language in
                         Text(language.displayName).tag(language.rawValue)
                     }
                 }
-            } header: {
-                Text(L10n.current.settingsLanguageHeader)
+                .labelsHidden()
+                .frame(width: fieldWidth, alignment: .leading)
             }
+        } label: {
+            Text(L10n.current.settingsLanguageHeader).font(.headline)
+        }
+    }
 
-            Section {
-                Picker(L10n.current.settingsProvider, selection: $selectedProvider) {
-                    ForEach(AIProvider.allCases) { provider in
-                        // Display-localized; the tag stays the stable rawValue
-                        // so persistence and preset matching are unaffected.
-                        Text(L10n.current.settingsProviderName(provider)).tag(provider)
+    private var providerCard: some View {
+        GroupBox {
+            VStack(alignment: .leading, spacing: 10) {
+                LabeledContent(L10n.current.settingsProvider) {
+                    Picker("", selection: $selectedProvider) {
+                        ForEach(AIProvider.allCases) { provider in
+                            // Display-localized; tag stays the stable rawValue.
+                            Text(L10n.current.settingsProviderName(provider)).tag(provider)
+                        }
                     }
-                }
-                .onChange(of: selectedProvider) { _, newProvider in
-                    applyPreset(newProvider)
+                    .labelsHidden()
+                    .frame(width: fieldWidth, alignment: .leading)
+                    .onChange(of: selectedProvider) { _, newProvider in
+                        applyPreset(newProvider)
+                    }
                 }
                 Text(L10n.current.settingsProviderHint(selectedProvider))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-            } header: {
-                Text(L10n.current.settingsChooseProvider)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Text(L10n.current.settingsChooseProvider).font(.headline)
+        }
+    }
 
-            Section {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(L10n.current.settingsBaseURL).font(.headline)
+    private var aiConfigCard: some View {
+        GroupBox {
+            VStack(alignment: .leading, spacing: 12) {
+                LabeledContent(L10n.current.settingsBaseURL) {
                     TextField("https://api.deepseek.com/v1", text: $baseURL)
                         .textFieldStyle(.roundedBorder)
+                        .frame(width: fieldWidth)
                         .onChange(of: baseURL) { _, newURL in
                             selectedProvider = AIProvider.match(baseURL: newURL)
                         }
                 }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(L10n.current.settingsAPIKey).font(.headline)
+                LabeledContent(L10n.current.settingsAPIKey) {
                     SecureField(L10n.current.settingsAPIKeyPlaceholder, text: $apiKey)
                         .textFieldStyle(.roundedBorder)
+                        .frame(width: fieldWidth)
                 }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(L10n.current.settingsModel).font(.headline)
+                LabeledContent(L10n.current.settingsModel) {
                     TextField("deepseek-chat", text: $model)
                         .textFieldStyle(.roundedBorder)
+                        .frame(width: fieldWidth)
                 }
-            } header: {
-                Text(L10n.current.settingsAISection)
-            } footer: {
                 Text(L10n.current.settingsAIHint)
                     .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
-
-            Section {
-                Button(L10n.current.settingsReset) {
-                    AIConfigStore.reset()
-                    baseURL = AIConfig().baseURL
-                    apiKey = AIConfig().apiKey
-                    model = AIConfig().model
-                    selectedProvider = .localProxy
-                }
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Text(L10n.current.settingsAISection).font(.headline)
         }
-        .padding()
-        .frame(minWidth: 420)
-        .navigationTitle(L10n.current.settingsTitle)
+    }
+
+    private var resetRow: some View {
+        HStack {
+            Button(L10n.current.settingsReset) {
+                AIConfigStore.reset()
+                baseURL = AIConfig().baseURL
+                apiKey = AIConfig().apiKey
+                model = AIConfig().model
+                selectedProvider = .localProxy
+            }
+            Spacer()
+        }
     }
 
     /// Fills the address and model for a chosen provider, preserving the key
@@ -137,8 +169,6 @@ struct SettingsView: View {
         baseURL = provider.baseURL
         model = provider.model
         if AIProvider.match(baseURL: baseURL) != provider {
-            // Different provider: clear the old key to avoid sending it to a
-            // service it doesn't belong to.
             apiKey = ""
         }
     }
