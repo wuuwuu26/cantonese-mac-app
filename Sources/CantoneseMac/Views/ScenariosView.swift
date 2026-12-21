@@ -45,7 +45,7 @@ struct ScenariosView: View {
 private struct ScenarioDetailView: View {
     let scenario: Scenario
 
-    @State private var speech = SpeechSynthesizer()
+    @State private var speech = PronunciationPlayer()
 
     var body: some View {
         ScrollView {
@@ -101,7 +101,7 @@ private struct ScenarioDetailView: View {
 
                 Button {
                     // Feed Hanzi to the synthesizer — never the Jyutping string.
-                    speech.speak(line.text, rate: SpeechRate.current.rate)
+                    speech.speak(id: line.id, hanzi: line.text)
                 } label: {
                     Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                         .font(.caption)

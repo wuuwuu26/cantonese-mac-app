@@ -14,7 +14,7 @@ struct WordBankView: View {
     /// Picker with no matching tag. `filter` treats an empty category as all.
     @State private var selectedCategory = ""
     @State private var expandedWordID: String?
-    @State private var speech = SpeechSynthesizer()
+    @State private var speech = PronunciationPlayer()
 
     private let words = ContentLoader.loadWords()
 
@@ -136,7 +136,7 @@ struct WordBankView: View {
 
                 Button {
                     // Feed Hanzi directly — never romanization.
-                    speech.speak(word.word, rate: SpeechRate.current.rate)
+                    speech.speak(id: word.id, hanzi: word.word)
                 } label: {
                     Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                 }

@@ -51,6 +51,7 @@ struct SettingsView: View {
     /// takes effect immediately across all views without extra plumbing.
     @AppStorage(AppLanguage.storageKey) private var languageRaw = AppLanguage.simplified.rawValue
     @AppStorage(SpeechRate.storageKey) private var speechRateRaw = SpeechRate.slow.rawValue
+    @AppStorage(PronunciationPlayer.Source.storageKey) private var audioSourceRaw = PronunciationPlayer.Source.neural.rawValue
     @AppStorage(AIConfigStore.baseURLKey) private var baseURL = AIConfig().baseURL
     @AppStorage(AIConfigStore.apiKeyKey) private var apiKey = AIConfig().apiKey
     @AppStorage(AIConfigStore.modelKey) private var model = AIConfig().model
@@ -66,6 +67,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 20) {
                 languageCard
                 speechRateCard
+                audioSourceCard
                 providerCard
                 aiConfigCard
                 resetRow
@@ -101,6 +103,24 @@ struct SettingsView: View {
                     Picker("", selection: $speechRateRaw) {
                         Text(L10n.current.settingsRateSlow).tag(SpeechRate.slow.rawValue)
                         Text(L10n.current.settingsRateNormal).tag(SpeechRate.normal.rawValue)
+                    }
+                    .labelsHidden()
+                    .frame(width: fieldWidth, alignment: .leading)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+            Text(L10n.current.settingsSpeechRateHeader).font(.headline)
+        }
+    }
+
+    private var audioSourceCard: some View {
+        GroupBox {
+            VStack(alignment: .leading, spacing: 10) {
+                LabeledContent(L10n.current.settingsPronunciationSource) {
+                    Picker("", selection: $audioSourceRaw) {
+                        Text(L10n.current.settingsSourceNeural).tag(PronunciationPlayer.Source.neural.rawValue)
+                        Text(L10n.current.settingsSourceSystem).tag(PronunciationPlayer.Source.system.rawValue)
                     }
                     .labelsHidden()
                     .frame(width: fieldWidth, alignment: .leading)

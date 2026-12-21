@@ -11,7 +11,7 @@ import JyutpingEngine
 struct WordCardView: View {
     @ObservedObject var viewModel: LearnViewModel
 
-    @State private var speech = SpeechSynthesizer()
+    @State private var speech = PronunciationPlayer()
     @State private var explanation: String?
     /// Transient AI status is stored as a semantic state, not a localized
     /// string, so its text follows the selected language at render time.
@@ -52,7 +52,7 @@ struct WordCardView: View {
                 HStack(spacing: 16) {
                     Button {
                         // Feed Hanzi directly — never romanization.
-                        speech.speak(word.word, rate: SpeechRate.current.rate)
+                        speech.speak(id: word.id, hanzi: word.word)
                     } label: {
                         Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                     }
