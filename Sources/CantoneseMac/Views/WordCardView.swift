@@ -52,7 +52,7 @@ struct WordCardView: View {
                 HStack(spacing: 16) {
                     Button {
                         // Feed Hanzi directly — never romanization.
-                        speech.speak(word.word)
+                        speech.speak(word.word, rate: SpeechRate.current.rate)
                     } label: {
                         Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                     }

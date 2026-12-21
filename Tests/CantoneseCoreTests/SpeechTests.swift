@@ -32,4 +32,22 @@ private final class UtteranceSpy: AVSpeechSynthesizer {
         #expect(spy.lastUtterance?.speechString == "你好")
         #expect(spy.lastUtterance?.voice?.identifier == synthesizer.availableVoice?.identifier)
     }
+
+    @Test func speakUsesLearnerFriendlyRate() {
+        let spy = UtteranceSpy()
+        let synthesizer = SpeechSynthesizer(synthesizer: spy)
+        synthesizer.speak("你好")
+        // A slower-than-default rate makes the single available Cantonese
+        // voice (Sinji, quality=default) clearer for language learners.
+        let rate = spy.lastUtterance?.rate ?? Float(AVSpeechUtteranceDefaultSpeechRate)
+        #expect(rate < AVSpeechUtteranceDefaultSpeechRate)
+        #expect(rate > 0)
+    }
+
+    @Test func customRateIsRespected() {
+        let spy = UtteranceSpy()
+        let synthesizer = SpeechSynthesizer(synthesizer: spy, rate: 0.9)
+        synthesizer.speak("早晨")
+        #expect(spy.lastUtterance?.rate == 0.9)
+    }
 }

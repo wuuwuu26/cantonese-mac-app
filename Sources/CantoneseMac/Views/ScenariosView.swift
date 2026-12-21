@@ -101,7 +101,7 @@ private struct ScenarioDetailView: View {
 
                 Button {
                     // Feed Hanzi to the synthesizer — never the Jyutping string.
-                    speech.speak(line.text)
+                    speech.speak(line.text, rate: SpeechRate.current.rate)
                 } label: {
                     Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                         .font(.caption)

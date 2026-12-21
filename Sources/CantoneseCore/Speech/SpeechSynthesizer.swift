@@ -10,15 +10,23 @@ public final class SpeechSynthesizer {
     public let availableVoice: AVSpeechSynthesisVoice?
 
     private let synthesizer: AVSpeechSynthesizer
+    private let rate: Float
 
-    /// Public interface required by the app.
-    public convenience init(voiceIdentifier: String = "zh-HK") {
-        self.init(voiceIdentifier: voiceIdentifier, synthesizer: AVSpeechSynthesizer())
+    /// A learner-friendly rate: the only on-device Cantonese voice (Sinji)
+    /// is a default-quality voice, so speaking a little slower than the system
+    /// default makes each syllable clearer. ~0.75× the default rate.
+    public static let learnerRate: Float = AVSpeechUtteranceDefaultSpeechRate * 0.75
+
+    /// Public interface required by the app. Defaults to the learner-friendly
+    /// rate; pass a custom `rate` for normal-speed playback.
+    public convenience init(voiceIdentifier: String = "zh-HK", rate: Float = learnerRate) {
+        self.init(voiceIdentifier: voiceIdentifier, synthesizer: AVSpeechSynthesizer(), rate: rate)
     }
 
     /// Internal seam used by tests to capture the spoken utterance.
-    init(voiceIdentifier: String = "zh-HK", synthesizer: AVSpeechSynthesizer) {
+    init(voiceIdentifier: String = "zh-HK", synthesizer: AVSpeechSynthesizer, rate: Float = learnerRate) {
         self.synthesizer = synthesizer
+        self.rate = rate
 
         // 1. Exact identifier match (e.g. a full com.apple.voice... identifier).
         var resolved = AVSpeechSynthesisVoice(identifier: voiceIdentifier)
@@ -44,8 +52,15 @@ public final class SpeechSynthesizer {
 
     /// Speaks the given Hanzi text directly. No Jyutping conversion.
     public func speak(_ hanzi: String) {
+        speak(hanzi, rate: rate)
+    }
+
+    /// Speaks with an explicit rate, read fresh at call time so changes to the
+    /// saved speech-rate setting take effect without recreating the synthesizer.
+    public func speak(_ hanzi: String, rate: Float) {
         let utterance = AVSpeechUtterance(string: hanzi)
         utterance.voice = availableVoice
+        utterance.rate = rate
         synthesizer.speak(utterance)
     }
 }
