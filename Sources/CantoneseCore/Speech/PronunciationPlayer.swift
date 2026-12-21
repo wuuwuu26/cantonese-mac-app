@@ -1,39 +1,19 @@
 import Foundation
 
-/// High-level pronunciation player: prefers bundled neural audio, falls back
-/// to the on-device system voice when audio is unavailable.
+/// Plays pre-generated neural Cantonese audio bundled as resources.
 ///
-/// The source is read fresh on each `speak` call so a change to the saved
-/// pronunciation-source setting takes effect immediately.
+/// Every word and scenario line has a neural MP3 named by its id
+/// (`w001.mp3`, `s001-l1.mp3`, …), so pronunciation is always the natural
+/// neural voice — no system voice, no rate setting. If a file is ever missing,
+/// playback is silently skipped (never crashes).
 public final class PronunciationPlayer {
-    public enum Source: String, CaseIterable, Identifiable {
-        case neural = "neural"
-        case system = "system"
-
-        public var id: String { rawValue }
-        public static let storageKey = "pronunciation.source"
-        public static var current: Source {
-            let raw = UserDefaults.standard.string(forKey: storageKey) ?? neural.rawValue
-            return Source(rawValue: raw) ?? .neural
-        }
-        public static func setCurrent(_ source: Source) {
-            UserDefaults.standard.set(source.rawValue, forKey: storageKey)
-        }
-    }
-
     private let neural = OnlineAudioPlayer()
-    private let system = SpeechSynthesizer()
 
     public init() {}
 
-    /// Speaks the given id/text. When neural audio exists for `id` and the
-    /// source allows it, plays the bundled MP3; otherwise falls back to the
-    /// system voice speaking the Hanzi `text`.
-    public func speak(id: String, hanzi: String) {
-        if Source.current == .neural && neural.play(id: id) {
-            return
-        }
-        system.speak(hanzi, rate: SpeechRate.current.rate)
+    /// Plays the bundled neural audio for `id`. Missing audio is a no-op.
+    public func speak(id: String) {
+        _ = neural.play(id: id)
     }
 
     public func stop() {

@@ -6,8 +6,8 @@ import AVFoundation
 /// Each word/line has an MP3 named by its id (e.g. `w001.mp3`, `s001-l1.mp3`)
 /// inside `Sources/CantoneseCore/Resources/Audio`, bundled via
 /// `.process("Resources")`. This yields far more natural Cantonese than the
-/// on-device system voice. If a file is missing, `play(id:)` returns false so
-/// callers can fall back to ``SpeechSynthesizer``.
+/// on-device system voice. If a file is missing, `play(id:)` returns false and
+/// playback is simply skipped (never crashes).
 public final class OnlineAudioPlayer {
     private var player: AVPlayer?
 

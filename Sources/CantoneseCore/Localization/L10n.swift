@@ -320,34 +320,6 @@ public struct Strings {
         pick("服务商", "服務商", "Provider")
     }
 
-    public var settingsSpeechRate: String {
-        pick("发音语速", "發音語速", "Speech Rate")
-    }
-
-    public var settingsSpeechRateHeader: String {
-        pick("粤语发音", "粵語發音", "Cantonese Pronunciation")
-    }
-
-    public var settingsPronunciationSource: String {
-        pick("发音来源", "發音來源", "Audio Source")
-    }
-
-    public var settingsSourceNeural: String {
-        pick("神经语音（推荐）", "神經語音（推薦）", "Neural voice (recommended)")
-    }
-
-    public var settingsSourceSystem: String {
-        pick("系统声音", "系統聲音", "System voice")
-    }
-
-    public var settingsRateSlow: String {
-        pick("慢速（适合学习）", "慢速（適合學習）", "Slow (for learning)")
-    }
-
-    public var settingsRateNormal: String {
-        pick("正常", "正常", "Normal")
-    }
-
     /// Localized display name for an AI provider, independent of the stored
     /// `rawValue` (which stays stable as the picker tag / persistence key).
     public func settingsProviderName(_ provider: AIProvider) -> String {

@@ -6,10 +6,10 @@ import CantoneseCore
 ///
 /// The left column lists scenarios loaded from `scenarios.json`; the detail
 /// column shows a header image followed by every dialogue line with its
-/// speaker, Hanzi, Jyutping and a 发音 button. The button feeds the Hanzi
-/// directly to ``SpeechSynthesizer`` (never the romanization). If no image
-/// asset exists for a scenario, a neutral SF Symbol placeholder is used so the
-/// view can never crash on a missing resource.
+/// speaker, Hanzi, Jyutping and a 发音 button. The button plays the bundled
+/// neural Cantonese audio via ``PronunciationPlayer``. If no image asset exists
+/// for a scenario, a neutral SF Symbol placeholder is used so the view can
+/// never crash on a missing resource.
 struct ScenariosView: View {
     @State private var scenarios: [Scenario] = ContentLoader.loadScenarios()
     @State private var selectedScenarioID: Scenario.ID?
@@ -101,7 +101,7 @@ private struct ScenarioDetailView: View {
 
                 Button {
                     // Feed Hanzi to the synthesizer — never the Jyutping string.
-                    speech.speak(id: line.id, hanzi: line.text)
+                    speech.speak(id: line.id)
                 } label: {
                     Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                         .font(.caption)

@@ -5,9 +5,9 @@ import JyutpingEngine
 /// A flash-card view for a single word.
 ///
 /// Shows the Hanzi with a toggleable Jyutping annotation, a 发音 button that
-/// speaks the Hanzi directly through ``SpeechSynthesizer``, and an 「AI 讲解」
-/// button that asks ``AITutor`` for a Cantonese explanation. AI failures are
-/// surfaced as a friendly message and never crash the app.
+/// plays the bundled neural Cantonese audio via ``PronunciationPlayer``, and
+/// an 「AI 讲解」 button that asks ``AITutor`` for an explanation. AI failures
+/// are surfaced as a friendly message and never crash the app.
 struct WordCardView: View {
     @ObservedObject var viewModel: LearnViewModel
 
@@ -52,7 +52,7 @@ struct WordCardView: View {
                 HStack(spacing: 16) {
                     Button {
                         // Feed Hanzi directly — never romanization.
-                        speech.speak(id: word.id, hanzi: word.word)
+                        speech.speak(id: word.id)
                     } label: {
                         Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                     }

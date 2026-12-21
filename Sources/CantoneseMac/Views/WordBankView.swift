@@ -136,7 +136,7 @@ struct WordBankView: View {
 
                 Button {
                     // Feed Hanzi directly — never romanization.
-                    speech.speak(id: word.id, hanzi: word.word)
+                    speech.speak(id: word.id)
                 } label: {
                     Label(L10n.current.cardSpeak, systemImage: "speaker.wave.2")
                 }
