@@ -9,16 +9,34 @@ import CantoneseCore
 /// task boundary, and all UI-state mutations happen on the main actor. Any
 /// failure is shown as a gentle Chinese hint and never crashes the app.
 struct AITutorView: View {
-    private struct Message: Identifiable {
+    struct Message: Identifiable {
         enum Role {
             case user
             case tutor
             case system
+            /// The greeting shown when the chat opens. Its text is rendered
+            /// dynamically from `L10n.current` so it follows language changes
+            /// instead of staying in the language active at view init.
+            case welcome
         }
 
         let id = UUID()
         let role: Role
         let text: String
+    }
+
+    /// Returns the text to display for a message in a given language.
+    ///
+    /// Welcome messages are resolved at render time from `L10n.current` (the
+    /// stored `text` is intentionally ignored), so switching the app language
+    /// updates the greeting immediately. Other messages keep their own text.
+    static func displayText(for message: Message, language: AppLanguage) -> String {
+        switch message.role {
+        case .welcome:
+            return Strings(language: language).aiWelcome
+        default:
+            return message.text
+        }
     }
 
     /// Learning-category labels come from `L10n` so the picker follows the
@@ -30,16 +48,22 @@ struct AITutorView: View {
         return all[min(categoryIndex, all.count - 1)]
     }
 
-    /// Greeting is seeded once at init; a language change at runtime won't
-    /// refresh this one bubble (acceptable per the brief).
+    /// The greeting is stored as a `.welcome` marker; its visible text is
+    /// resolved at render time (see `displayText`), so it follows the selected
+    /// language even after a runtime switch. Other messages keep their text.
     @State private var messages: [Message] = [
-        Message(role: .system, text: L10n.current.aiWelcome)
+        Message(role: .welcome, text: "")
     ]
     @State private var input: String = ""
     @State private var categoryIndex: Int = 0
     @State private var isBusy = false
 
+    /// Reading `app.language` registers a SwiftUI dependency so this view
+    /// re-renders — and re-resolves the welcome text — when the language changes.
+    @AppStorage(AppLanguage.storageKey) private var languageRaw = AppLanguage.simplified.rawValue
+
     var body: some View {
+        let _ = languageRaw
         VStack(spacing: 0) {
             ScrollViewReader { proxy in
                 ScrollView {
@@ -112,7 +136,7 @@ struct AITutorView: View {
         HStack {
             if message.role == .user { Spacer(minLength: 40) }
 
-            Text(message.text)
+            Text(Self.displayText(for: message, language: AppLanguage(rawValue: languageRaw) ?? .simplified))
                 .font(.body)
                 .padding(10)
                 .background(background(for: message.role), in: RoundedRectangle(cornerRadius: 12))
@@ -127,14 +151,14 @@ struct AITutorView: View {
         switch role {
         case .user: return .accentColor.opacity(0.85)
         case .tutor: return .secondary.opacity(0.18)
-        case .system: return .orange.opacity(0.15)
+        case .system, .welcome: return .orange.opacity(0.15)
         }
     }
 
     private func foreground(for role: Message.Role) -> Color {
         switch role {
         case .user: return .white
-        case .tutor, .system: return .primary
+        case .tutor, .system, .welcome: return .primary
         }
     }
 

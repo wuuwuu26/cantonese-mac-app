@@ -13,7 +13,22 @@ struct WordCardView: View {
 
     @State private var speech = SpeechSynthesizer()
     @State private var explanation: String?
-    @State private var aiMessage: String?
+    /// Transient AI status is stored as a semantic state, not a localized
+    /// string, so its text follows the selected language at render time.
+    @State private var aiStatus: AIStatus?
+
+    enum AIStatus {
+        case explaining
+        case error
+    }
+
+    static func statusText(_ status: AIStatus, language: AppLanguage) -> String {
+        let s = Strings(language: language)
+        switch status {
+        case .explaining: return s.cardAIExplaining
+        case .error: return s.cardAIError
+        }
+    }
 
     var body: some View {
         VStack(spacing: 20) {
@@ -61,8 +76,8 @@ struct WordCardView: View {
                 }
                 .buttonStyle(.bordered)
 
-                if let aiMessage {
-                    Text(aiMessage)
+                if let aiStatus {
+                    Text(Self.statusText(aiStatus, language: AppLanguage.current))
                         .font(.footnote)
                         .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)
@@ -100,12 +115,12 @@ struct WordCardView: View {
     /// Clears any AI explanation/message so the next card starts clean.
     private func clearExplanation() {
         explanation = nil
-        aiMessage = nil
+        aiStatus = nil
     }
 
     @MainActor
     private func requestExplanation(for word: String) async {
-        aiMessage = L10n.current.cardAIExplaining
+        aiStatus = .explaining
         explanation = nil
         // Honor the user's saved AI settings, mirroring AITutorView.perform.
         let config = AIConfigStore.load()
@@ -129,10 +144,10 @@ struct WordCardView: View {
         switch result {
         case .success(let text):
             explanation = text
-            aiMessage = nil
+            aiStatus = nil
         case .failure:
             explanation = nil
-            aiMessage = L10n.current.cardAIError
+            aiStatus = .error
         }
     }
 }
