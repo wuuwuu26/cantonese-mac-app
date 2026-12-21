@@ -61,6 +61,11 @@ private struct RootView: View {
                 .tabItem {
                     Label(L10n.current.tabStats, systemImage: "chart.bar")
                 }
+
+            SettingsView()
+                .tabItem {
+                    Label(L10n.current.settingsTitle, systemImage: "gearshape")
+                }
         }
         .modelContext(viewModel.modelContext)
         .frame(minWidth: 760, minHeight: 520)
