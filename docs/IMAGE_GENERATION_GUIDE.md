@@ -90,7 +90,7 @@ App 会自动读取 `Sources/CantoneseCore/Resources/Images/` 目录下的图片
 | w022 | 茶 | caa4 | tea | 名词 |
 | w023 | 饭 | faan6 | rice / meal | 名词 |
 
-> 完整的 400 词 id 对照表在 `Sources/CantoneseCore/Resources/words.json`，用文本编辑器打开即可查 id 和词。
+> 完整的 400 词 id 对照表已整理成 **[WORDLIST.md](WORDLIST.md)**（按分类分组，含 id / 词 / 粤拼 / 释义），直接查表即可；原始数据在 `Sources/CantoneseCore/Resources/words.json`。
 
 ### 词卡图提示词模板（复制后替换【】内容）
 
