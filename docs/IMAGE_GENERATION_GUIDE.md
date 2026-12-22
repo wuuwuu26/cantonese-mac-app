@@ -81,14 +81,14 @@ App 会自动读取 `Sources/CantoneseCore/Resources/Images/` 目录下的图片
 词卡图**不需要每个词都做**。建议优先做名词、饮食、地点、人物这几类（具象、好画）。
 
 ### 命名规则
-每个词在 `words.json` 里有一个 `id`（如 `w001`），图片文件名 = id，例如：
+每个词在 `words.json` 里有一个 `id`（如 `w001`），图片文件名 = id。**务必以 [WORDLIST.md](WORDLIST.md) 为准查 id**——词库扩充后 id 已重新排布，不要凭旧印象。例如：
 
 | id | 词 | 粤拼 | 释义 | 分类 |
 |---|---|---|---|---|
 | w001 | 你好 | nei5 hou2 | hello | 问候语 |
-| w021 | 水 | seoi2 | water | 名词 |
-| w022 | 茶 | caa4 | tea | 名词 |
-| w023 | 饭 | faan6 | rice / meal | 名词 |
+| w134 | 水 | seoi2 | water | 名词 |
+| w135 | 茶 | caa4 | tea | 名词 |
+| w136 | 飯 | faan6 | rice / meal | 名词 |
 
 > 完整的 400 词 id 对照表已整理成 **[WORDLIST.md](WORDLIST.md)**（按分类分组，含 id / 词 / 粤拼 / 释义），直接查表即可；原始数据在 `Sources/CantoneseCore/Resources/words.json`。
 
@@ -101,9 +101,9 @@ App 会自动读取 `Sources/CantoneseCore/Resources/Images/` 目录下的图片
 ```
 
 举例：
-- `w021.png`（水）：`一杯清澈的水杯，平插画风格……`
-- `w022.png`（茶）：`一杯港式奶茶，平插画风格……`
-- `w023.png`（饭）：`一碗白米饭，平插画风格……`
+- `w134.png`（水）：`一杯清澈的水杯，平插画风格……`
+- `w135.png`（茶）：`一杯港式奶茶，平插画风格……`
+- `w136.png`（飯）：`一碗白米饭，平插画风格……`
 
 ### 建议优先做的类别（具象、出图效果好）
 - **Food 饮食**（19 词）：奶茶、咖啡、蛋挞、菠萝油、叉烧、粥、面、寿司……
