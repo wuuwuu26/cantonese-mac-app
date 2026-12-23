@@ -62,7 +62,7 @@ ctx.fillPath()
 
 // Draw a large black serif "粤" character centered inside the cream bubble.
 let glyphCenter = CGPoint(x: size*0.50, y: size*0.515)
-let glyphPointSize = size * 0.50
+let glyphPointSize = size * 0.42
 let serifFont = NSFont(name: "Songti SC", size: glyphPointSize)
     ?? NSFont(name: "STSong", size: glyphPointSize)
     ?? NSFont.systemFont(ofSize: glyphPointSize)
