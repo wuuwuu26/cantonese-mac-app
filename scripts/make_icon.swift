@@ -60,25 +60,20 @@ ctx.addPath(bubblePath)
 ctx.setFillColor(rgb(255, 248, 236))
 ctx.fillPath()
 
-// Jade-green circular seal inside the bubble
-let sealR = size * 0.155
-let sealCenter = CGPoint(x: size*0.50, y: size*0.50)
-ctx.addArc(center: sealCenter, radius: sealR, startAngle: 0, endAngle: .pi*2, clockwise: false)
-ctx.setFillColor(rgb(46, 160, 132))
-ctx.fillPath()
-
-// Draw a serif "粤" character inside the jade seal using Songti SC (STSong).
-let serifFont = NSFont(name: "Songti SC", size: sealR * 1.55)
-    ?? NSFont(name: "STSong", size: sealR * 1.55)
-    ?? NSFont.systemFont(ofSize: sealR * 1.55)
+// Draw a large black serif "粤" character centered inside the cream bubble.
+let glyphCenter = CGPoint(x: size*0.50, y: size*0.50)
+let glyphPointSize = size * 0.40
+let serifFont = NSFont(name: "Songti SC", size: glyphPointSize)
+    ?? NSFont(name: "STSong", size: glyphPointSize)
+    ?? NSFont.systemFont(ofSize: glyphPointSize)
 let attributes: [NSAttributedString.Key: Any] = [
     .font: serifFont,
-    .foregroundColor: NSColor(red: 255/255, green: 248/255, blue: 236/255, alpha: 1),
+    .foregroundColor: NSColor.black,
 ]
 let glyph = NSAttributedString(string: "粤", attributes: attributes)
 let glyphSize = glyph.size()
-let glyphOrigin = CGPoint(x: sealCenter.x - glyphSize.width / 2,
-                          y: sealCenter.y - glyphSize.height / 2)
+let glyphOrigin = CGPoint(x: glyphCenter.x - glyphSize.width / 2,
+                          y: glyphCenter.y - glyphSize.height / 2)
 // NSString/NSAttributedString draw in AppKit coordinates (origin bottom-left),
 // which matches our CGContext here (no flip applied).
 NSGraphicsContext.saveGraphicsState()
