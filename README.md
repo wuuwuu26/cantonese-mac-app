@@ -1,121 +1,137 @@
-# 粤学粤爱 · CantoneseMac
+<p align="center">
+  <img src="docs/images/app-icon.png" alt="粤学粤爱 App Icon" width="140" />
+</p>
 
-一个可离线使用的 macOS 粤语学习应用：通过**词汇闯关**打基础，借助**影视/生活场景对话**学地道表达，并由**本机免费 DeepSeek AI 伴学**随时答疑。核心功能完全离线可用，AI 不可用时自动优雅降级，不影响词卡、测验、发音、场景与统计。
+<h1 align="center">YueXue YueAi · 粤学粤爱</h1>
 
-最低系统要求：macOS 14+。使用 Swift 6.3 / SwiftUI / SwiftData / AVFoundation 构建，无第三方依赖。
+<p align="center">
+  <strong>An offline-first Cantonese learning Mac app — learn Cantonese in your own language.</strong>
+</p>
 
-## 功能一览
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a> · macOS 14+ · Swift 6.3 · MIT License
+</p>
 
-- **词汇闯关**：四选一测验，三态掌握度（认识 / 模糊 / 不认识），进度用 SwiftData 持久化。
-- **场景对话**：茶餐厅、搭地铁等自包含对话，逐句显示汉字、粤拼与发音按钮。
-- **AI 伴学**：讲解、聊天、出题三种模式，支持系统提示词约束「粤语 + 粤拼 + 简短」。
-- **自然发音**：使用内置的**微软神经粤语语音**（预先生成的 MP3，音质远好于系统声音，离线可用），发音固定使用此神经语音。音频覆盖全部 400 词与 42 条场景对话，用 `scripts/generate_audio.py` 生成（基于免费的 edge-tts，无需 key）。
-- **统计**：掌握度分布与复习次数一目了然。
+---
 
-## 技术亮点
+## About
 
-- **自研粤拼引擎**（`JyutpingEngine`）：基于 Trie 的最长匹配标注，支持**词级读音覆盖单字默认读音**（如「行」hang4 / hong4 等多音字场景），独立单元测试覆盖。
-- **本机免费 AI 伴学**（`CantoneseCore/AITutor`）：OpenAI 兼容协议接入本机 DeepSeek 代理，默认零成本；端点不可达 / key 失效 / 返回格式异常时返回友好错误而非崩溃。
-- **SwiftUI + SwiftData**：声明式 5 标签页界面与本地进度持久化，纯 SwiftPM 组织，不手写 `.xcodeproj`。
-- **系统粤语 TTS**（AVFoundation）：固定 `zh-HK` 语音，喂入汉字原文，避免把粤拼罗马字读成乱码。
-- **资源随包、内容可扩展**：词库与场景以 JSON 内置，经 `Bundle.module` 读取；损坏或缺失时降级为空集合，App 不崩。
+**YueXue YueAi (粤学粤爱)** is a native macOS app for learning Cantonese. It combines a 400-word vocabulary bank, 6 illustrated life-scenario dialogues, pre-generated neural Cantonese pronunciation, and an optional AI study companion — all working offline by default.
 
-## 运行方式
+What makes it different: the **interface and AI explanations follow *your* language** (Simplified Chinese, Traditional Chinese, or English), while the learning material stays in authentic Cantonese with Jyutping. You can read explanations in English, translate the UI to 繁體中文, or switch to 简体中文 at any time — without ever losing the Cantonese source text.
 
-### 1. 直接运行（SwiftPM）
+The core study loop is deliberately lightweight and completely offline: flashcards, a four-choice quiz, a searchable word bank, scenario dialogues with audio, and local progress tracking. AI chat, explanations and dynamic questions are optional enhancements that degrade gracefully when unavailable.
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/scenario-cafe.jpg" alt="Cha Chaan Teng scenario illustration" width="30%" />
+  <img src="docs/images/scenario-metro.jpg" alt="MTR scenario illustration" width="30%" />
+  <img src="docs/images/scenario-cinema.jpg" alt="Cinema scenario illustration" width="30%" />
+</p>
+<p align="center"><em>Original scenario illustrations bundled with the app (6 scenes, 400 word-card illustrations).</em></p>
+
+---
+
+## Features
+
+- **Vocabulary flashcards & quiz** — 400 curated words across 12 categories, each with Jyutping, an English gloss, an example sentence, and its own illustration. Three-state mastery (`Not sure` / `Fuzzy` / `Known`) is persisted with SwiftData.
+- **Searchable word bank** — Filter by category, search by Hanzi / Jyutping / meaning, see mastery at a glance, and tap to hear pronunciation.
+- **Life-scenario dialogues** — 6 original everyday Cantonese scenes (Cha Chaan Teng, MTR, buying tickets, asking directions, shopping, going to the movies), 42 lines total, with per-line Jyutping and audio.
+- **Natural neural pronunciation** — 442 pre-generated MP3 clips using Microsoft's free neural Cantonese voice (`zh-HK-HiuGaaiNeural`), bundled in the app. No system TTS, no network, no API key required for audio.
+- **Three-language interface** — Simplified Chinese, Traditional Chinese, and English. Switching language refreshes the entire main window immediately.
+- **AI study companion (optional)** — Word explanations, free-form chat, and dynamic quiz questions. Answers in your chosen language while always annotating Jyutping. Supports three backends: local proxy, Anthropic's native Messages API, and any OpenAI Chat Completions-compatible service.
+
+---
+
+## Technical Highlights
+
+- **Custom Jyutping engine (`JyutpingEngine`)** — a Trie-based longest-match annotator with word-level reading precedence over single-character defaults, covered by dedicated unit tests.
+- **Unified AI client (`CantoneseCore/AITutor`)** — one interface over two protocols: OpenAI-compatible Chat Completions and Anthropic's native Messages API (`x-api-key` + `anthropic-version`). Every failure maps to a non-throwing `Result`, so an unreachable endpoint never crashes the app.
+- **Centralized localization (`L10n`)** — a typed, testable three-language copy table consumed at render time, with `AppLanguage` persisted in `UserDefaults`.
+- **Bundled media via `Bundle.module`** — JSON content, 442 audio clips, and 406 illustrations are processed as SwiftPM resources and loaded through `ImageLoader` / `OnlineAudioPlayer`.
+- **Pure SwiftPM** — no third-party dependencies, no hand-written `.xcodeproj`; 84 unit tests across 18 suites.
+
+---
+
+## Getting Started
+
+### Run from source
 
 ```bash
-cd ~/Projects/CantoneseMac
+git clone https://github.com/wuuwuu26/cantonese-mac-app.git
+cd cantonese-mac-app
 swift run
 ```
 
-### 2. 构建并打包成 `.app`
+### Build a double-clickable `.app`
 
 ```bash
-swift build -c release
 ./scripts/package-app.sh
-# 生成 ./CantoneseMac.app，可直接双击运行，也可传入输出目录：
-# ./scripts/package-app.sh /path/to/output
+# Produces ./CantoneseMac.app (display name: 粤学粤爱)
+# Optional output directory: ./scripts/package-app.sh /path/to/output
 ```
 
-打包脚本会执行 release 构建，组装最小 `.app` 结构（`Contents/MacOS`、`Info.plist`），并把 SwiftPM 生成的资源包一并拷入，确保词库/场景随 App 移动后仍可用。
+The script builds in release mode, generates `AppIcon.icns` from `Assets/AppIcon.png` when needed, and copies the SwiftPM resource bundle so content works after moving the `.app`.
 
-### 3. 用 Xcode 打开
+### Open in Xcode
 
 ```bash
 open Package.swift
 ```
 
-在 Xcode 中选择 `CantoneseMac` scheme 运行即可。
+Select the `CantoneseMac` scheme.
 
-### 4. 运行测试
+### Run tests
 
 ```bash
 swift test
 ```
 
-## 给别人用（分发 / 新用户上手）
+> **Distribution note:** the built binary is x86_64, so Apple Silicon Macs need Rosetta 2. The app is unsigned; on first launch use right-click → **Open**, or `xattr -cr /path/to/CantoneseMac.app`.
 
-本项目是纯 SwiftPM 工程，不含第三方依赖。别人拿到后：
+---
 
-1. **源码运行**：`git clone` 本仓库 → `swift run`（或 `open Package.swift` 用 Xcode 运行），要求 macOS 14+。
-2. **拿 `.app` 双击**：用 `./scripts/package-app.sh` 生成的 `.app` 当前是 **x86_64** 架构；Intel Mac 可直接运行，Apple Silicon 需安装 Rosetta 2。未签名的 `.app` 首次打开可能被 Gatekeeper 拦截，用右键 →「打开」，或终端执行 `xattr -cr <路径>/CantoneseMac.app` 后打开。
-3. **AI 伴学需自行配置**：核心功能（词卡、测验、发音、场景、统计）完全离线可用，无需任何配置。只有 AI 伴学需要有效端点；新用户在「设置」面板选服务商、填自己的 key 即可。
+## AI Configuration
 
-## AI 配置说明
+Open the **Settings** tab in the app. Three concise options cover all backends:
 
-设置面板提供 3 个精简选项，覆盖主流服务：
+| Option | Details |
+|---|---|
+| **Local Proxy** | `http://LOCAL_PROXY_URL/v1` + `LOCAL_PROXY_MODEL` with the developer's built-in demo key — free, out of the box on the author's machine. |
+| **Anthropic Claude** | Native Messages API (`https://api.anthropic.com/v1/messages`), `x-api-key` + `anthropic-version: 2023-06-01`, default `claude-3-5-haiku-latest`. Get a key at console.anthropic.com. |
+| **OpenAI-Compatible (Custom)** | Any Chat Completions-compatible endpoint: OpenAI, DeepSeek, Qwen, GLM, Kimi, SiliconFlow, Groq, local Ollama, or a Gemini compatibility proxy. Fill in URL, model and key. |
 
-- **本机代理**：`http://LOCAL_PROXY_URL/v1` + `LOCAL_PROXY_MODEL`，使用本机 OpenCode 演示 key，零成本开箱即用。
-- **Anthropic Claude**：原生 **Messages API**（`https://api.anthropic.com/v1/messages`，`x-api-key` + `anthropic-version`），默认 `claude-3-5-haiku-latest`，在 console.anthropic.com 申请 key。
-- **OpenAI 兼容（自定义）**：填入任意兼容 Chat Completions 的服务地址、模型与密钥即可，例如 OpenAI、DeepSeek、通义千问、智谱 GLM、Kimi、硅基流动、Groq、本地 Ollama，以及 Gemini 的兼容代理。
+Settings are saved in `UserDefaults` and take effect on the next AI request. All non-AI features work fully offline.
 
-设置保存到 `UserDefaults`，AI 伴学下次请求即生效；连接失败时会显示友好提示，不影响其他功能。
+> The default local proxy configuration is a **developer demo only**. When distributing or using the app elsewhere, replace the URL, model and key in Settings.
 
-默认配置为**本机演示用**：
+---
 
-- `baseURL` = `http://LOCAL_PROXY_URL/v1`（本机 OpenCode 代理端点）
-- `model` = `LOCAL_PROXY_MODEL`
-- `apiKey` = 内置演示 key（仅用于本机代理，不是真实第三方密钥）
+## Content & Assets
 
-> 这是**开发者本机的演示配置**。公开分发或他人使用时，请务必在 App 的「设置」面板中替换 `baseURL` / `apiKey` / `model` 三项为你自己的配置，避免硬编码的演示 key 被误认为真实密钥。设置会保存到 `UserDefaults`，AI 伴学下次请求即生效；其余功能不依赖 AI。
+- `Sources/CantoneseCore/Resources/words.json` — 400 word entries (`id / word / jyutping / meaning / example / category`).
+- `Sources/CantoneseCore/Resources/scenarios.json` — 6 scenes (`id / title / imageName / lines`).
+- `Sources/CantoneseCore/Resources/Images/` — scene art named by `imageName` (e.g. `cafe.jpg`) and word-card art named by word `id` (e.g. `w134.jpg` for 水). See [IMAGE_GENERATION_GUIDE.md](docs/IMAGE_GENERATION_GUIDE.md) and [WORDLIST.md](docs/WORDLIST.md).
+- `Sources/CantoneseCore/Resources/Audio/` — neural MP3s named by word/line `id`. Regenerate with `python3 scripts/generate_audio.py` (requires `pip install edge-tts`).
 
-代码默认值定义在 `Sources/CantoneseCore/AITutor/AIConfig.swift`，设置面板在 `Sources/CantoneseMac/Views/SettingsView.swift`（提供「恢复默认设置」）。
+---
 
-## 词库 / 场景扩展
-
-内容以 JSON 形式内置，修改后重新构建即可生效：
-
-- `Sources/CantoneseCore/Resources/words.json`：词条数组，字段为 `id / word / jyutping / meaning / example / category`。
-- `Sources/CantoneseCore/Resources/scenarios.json`：场景数组，字段为 `id / title / imageName / lines`，其中 `lines` 每项为 `id / speaker / text / jyutping`。
-
-`imageName` 对应 `Sources/CantoneseCore/Resources/Images/` 下的本地图片；若图片不存在，场景页会自动使用 SF Symbol 占位图，不会崩溃，因此图片是可选的。
-
-**图片命名约定**（把图片放进 `Sources/CantoneseCore/Resources/Images/` 即自动生效）：
-- 场景配图：用 `scenarios.json` 里的 `imageName` 值命名，如 `cafe.png`、`metro.png`、`tickets.png`、`directions.png`、`shop.png`、`cinema.png`。
-- 词卡配图：用词条 `id` 命名，如 `w001.png`、`w002.png`；未放图的词会显示按分类自动生成的 SF Symbol 占位图。
-- 支持 png/jpg/jpeg/webp/heic/tiff 格式。图片通过 `Bundle.module` 加载（不是 main bundle），务必使用 `ImageLoader`。
-
-请勿引入有版权争议的图片——建议使用原创或免版权插画。
-
-粤拼映射表位于 `Sources/JyutpingEngine/JyutpingEngine.swift`（及其入口），采用自建映射，仅覆盖首版词库/场景涉及的常用字。扩展新词时如需正确显示粤拼，可相应补充词条映射。
-
-## 项目结构
+## Project Structure
 
 ```
 Sources/
-  JyutpingEngine/    # 粤拼 Trie 引擎（技术内核，独立单测）
-  CantoneseCore/     # Content / Speech / Persistence / AITutor
-  CantoneseMac/      # SwiftUI 可执行 App（5 标签页）
-Tests/               # Swift Testing 单元测试
-scripts/package-app.sh
+  JyutpingEngine/    # Trie-based Jyutping engine (testable core)
+  CantoneseCore/     # Content / Speech / Persistence / AITutor / Localization
+  CantoneseMac/      # SwiftUI app (7 tabs)
+Tests/               # Swift Testing suites
+Assets/              # AppIcon.png + generated AppIcon.icns
+docs/                # Guides, wordlist, README images
+scripts/             # package-app.sh, generate_audio.py, make_icon.swift
 ```
 
-## Roadmap
+## License
 
-- 扩充词库至 200–400 词、场景至 4–6 个（首版为 30 词 / 2 场景）。
-- 为各场景补充原创免版权配图。
-
-## 许可
-
-本项目采用 **MIT License**，详见 [LICENSE](LICENSE)。不引入 GPL / CC-BY-SA 等受限数据；粤拼映射为自建。
+MIT — see [LICENSE](LICENSE). All illustrations, dialogues, and Jyutping mappings are original; no GPL/CC-BY-SA data.
