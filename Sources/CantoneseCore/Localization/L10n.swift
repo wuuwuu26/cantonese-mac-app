@@ -324,7 +324,6 @@ public struct Strings {
     /// `rawValue` (which stays stable as the picker tag / persistence key).
     public func settingsProviderName(_ provider: AIProvider) -> String {
         switch provider {
-        case .localProxy:       return pick("本机代理", "本機代理", "Local Proxy")
         case .anthropic:        return "Anthropic Claude"
         case .openAICompatible: return pick("OpenAI 兼容（自定义）", "OpenAI 相容（自訂）", "OpenAI-Compatible (Custom)")
         }
@@ -334,12 +333,6 @@ public struct Strings {
     /// (which remains the Chinese fallback for non-UI use).
     public func settingsProviderHint(_ provider: AIProvider) -> String {
         switch provider {
-        case .localProxy:
-            return pick(
-                "本机 OpenCode 代理的演示 key，无需真实密钥。",
-                "本機 OpenCode 代理的演示 key，無需真實密鑰。",
-                "Demo key for the local OpenCode proxy — no real key needed."
-            )
         case .anthropic:
             return pick(
                 "原生 Messages API，在 console.anthropic.com 申请 API Key。默认使用 Claude 3.5 Haiku，可在下方改模型。",

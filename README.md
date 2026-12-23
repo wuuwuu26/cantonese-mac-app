@@ -100,13 +100,10 @@ Open the **Settings** tab in the app. Three concise options cover all backends:
 
 | Option | Details |
 |---|---|
-| **Local Proxy** | `http://LOCAL_PROXY_URL/v1` + `LOCAL_PROXY_MODEL` with the developer's built-in demo key — free, out of the box on the author's machine. |
 | **Anthropic Claude** | Native Messages API (`https://api.anthropic.com/v1/messages`), `x-api-key` + `anthropic-version: 2023-06-01`, default `claude-3-5-haiku-latest`. Get a key at console.anthropic.com. |
 | **OpenAI-Compatible (Custom)** | Any Chat Completions-compatible endpoint: OpenAI, DeepSeek, Qwen, GLM, Kimi, SiliconFlow, Groq, local Ollama, or a Gemini compatibility proxy. Fill in URL, model and key. |
 
-Settings are saved in `UserDefaults` and take effect on the next AI request. All non-AI features work fully offline.
-
-> The default local proxy configuration is a **developer demo only**. When distributing or using the app elsewhere, replace the URL, model and key in Settings.
+No API keys or personal endpoints are bundled — you provide your own in Settings. Settings are saved in `UserDefaults` and take effect on the next AI request. All non-AI features work fully offline.
 
 ---
 

@@ -1,19 +1,16 @@
 import Foundation
 
-/// Configuration for the on-device OpenAI-compatible DeepSeek proxy.
+/// Configuration for the AI study companion.
 ///
-/// Defaults point at the local proxy the controller verified works. The
-/// settings panel can override any of the three fields.
+/// No credentials or endpoints are hardcoded: users configure the base URL,
+/// model and API key themselves in the Settings tab. Empty values simply mean
+/// AI features are not configured; all offline features keep working.
 public struct AIConfig {
     public var baseURL: String
     public var apiKey: String
     public var model: String
 
-    public init(
-        baseURL: String = "http://LOCAL_PROXY_URL/v1",
-        apiKey: String = "REDACTED_API_KEY",
-        model: String = "LOCAL_PROXY_MODEL"
-    ) {
+    public init(baseURL: String = "", apiKey: String = "", model: String = "") {
         self.baseURL = baseURL
         self.apiKey = apiKey
         self.model = model

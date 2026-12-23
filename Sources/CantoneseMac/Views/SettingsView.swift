@@ -156,7 +156,7 @@ struct SettingsView: View {
                 baseURL = AIConfig().baseURL
                 apiKey = AIConfig().apiKey
                 model = AIConfig().model
-                selectedProvider = .localProxy
+                selectedProvider = .openAICompatible
             }
             Spacer()
         }

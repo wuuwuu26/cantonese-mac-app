@@ -94,14 +94,15 @@ final class MockURLProtocol: URLProtocol {
         }
         defer { MockURLProtocol.handler = nil }
 
-        let tutor = AITutor(session: makeSession())
+        let config = AIConfig(baseURL: "https://example.com/v1", apiKey: "test-key", model: "test-model")
+        let tutor = AITutor(config: config, session: makeSession())
         _ = await tutor.explain(word: "你好")
 
         let request = try #require(captured)
         #expect(request.httpMethod == "POST")
         #expect(request.url?.lastPathComponent == "completions")
         #expect(request.url?.absoluteString.hasSuffix("/v1/chat/completions") == true)
-        #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer REDACTED_API_KEY")
+        #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer test-key")
 
         // URLSession may hand the body to URLProtocol as a stream instead of
         // httpBody, so accept either representation.
@@ -124,7 +125,7 @@ final class MockURLProtocol: URLProtocol {
             body = Data()
         }
         let json = try JSONSerialization.jsonObject(with: body) as! [String: Any]
-        #expect(json["model"] as? String == "LOCAL_PROXY_MODEL")
+        #expect(json["model"] as? String == "test-model")
         let messages = try #require(json["messages"] as? [[String: Any]])
         #expect(messages.count == 2)
         #expect(messages[0]["role"] as? String == "system")
@@ -178,10 +179,10 @@ final class MockURLProtocol: URLProtocol {
         #expect(prompt.contains("学习者"))
     }
 
-    @Test func defaultConfigUsesLocalEndpointAndKey() {
+    @Test func defaultConfigContainsNoCredentials() {
         let config = AIConfig()
-        #expect(config.baseURL == "http://LOCAL_PROXY_URL/v1")
-        #expect(config.apiKey == "REDACTED_API_KEY")
-        #expect(config.model == "LOCAL_PROXY_MODEL")
+        #expect(config.baseURL.isEmpty)
+        #expect(config.apiKey.isEmpty)
+        #expect(config.model.isEmpty)
     }
 }

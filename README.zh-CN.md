@@ -42,7 +42,7 @@
 - **生活场景对话**：6 个自编粤语场景（茶餐厅、搭地铁、买票、问路、购物、睇戏），共 42 句，逐句显示粤拼与发音。
 - **自然神经发音**：内置 442 个用微软免费神经粤语语音（`zh-HK-HiuGaaiNeural`）预生成的 MP3——不用系统声音、不联网、无需 key。
 - **三语言界面**：简体中文 / 繁體中文 / English，切换后主窗口立即刷新。
-- **AI 伴学（可选）**：词语讲解、自由对话、动态出题，用你选的语言回答并始终附粤拼；支持本机代理、Anthropic 原生 Messages API、任意 OpenAI Chat Completions 兼容服务。
+- **AI 伴学（可选）**：词语讲解、自由对话、动态出题，用你选的语言回答并始终附粤拼；支持 Anthropic 原生 Messages API、任意 OpenAI Chat Completions 兼容服务。
 
 ## 技术亮点
 
@@ -90,17 +90,14 @@ swift test
 
 ## AI 配置说明
 
-在 App 的「设置」标签页中，三个精简选项覆盖所有主流服务：
+在 App 的「设置」标签页中，两个精简选项覆盖所有主流服务：
 
 | 选项 | 说明 |
 |---|---|
-| **本机代理** | `http://LOCAL_PROXY_URL/v1` + `LOCAL_PROXY_MODEL`，使用内置演示 key，作者本机零成本开箱即用。 |
 | **Anthropic Claude** | 原生 Messages API（`https://api.anthropic.com/v1/messages`），`x-api-key` + `anthropic-version: 2023-06-01`，默认 `claude-3-5-haiku-latest`，在 console.anthropic.com 申请 key。 |
 | **OpenAI 兼容（自定义）** | 任意兼容 Chat Completions 的服务：OpenAI、DeepSeek、通义千问、智谱 GLM、Kimi、硅基流动、Groq、本地 Ollama，或 Gemini 兼容代理。填入地址、模型与密钥即可。 |
 
-设置保存到 `UserDefaults`，下次 AI 请求即生效；所有非 AI 功能完全离线可用。
-
-> 默认本机代理配置仅用于**开发者本机演示**。公开分发或他人使用时，请在「设置」中替换地址、模型与密钥。
+项目中**不内置任何 API Key 或个人端点**，需要由你在设置面板自行填写。设置保存到 `UserDefaults`，下次 AI 请求即生效；所有非 AI 功能完全离线可用。
 
 ## 词库 / 配图 / 音频扩展
 
