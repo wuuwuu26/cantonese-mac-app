@@ -324,9 +324,8 @@ public struct Strings {
     /// `rawValue` (which stays stable as the picker tag / persistence key).
     public func settingsProviderName(_ provider: AIProvider) -> String {
         switch provider {
-        case .localProxy: return pick("本机代理", "本機代理", "Local Proxy")
-        case .deepSeek:   return pick("DeepSeek 官方", "DeepSeek 官方", "DeepSeek Official")
-        case .openRouter: return "OpenRouter"
+        case .localProxy:       return pick("本机代理", "本機代理", "Local Proxy")
+        case .openAICompatible: return pick("OpenAI 兼容（自定义）", "OpenAI 相容（自訂）", "OpenAI-Compatible (Custom)")
         }
     }
 
@@ -340,17 +339,11 @@ public struct Strings {
                 "本機 OpenCode 代理的演示 key，無需真實密鑰。",
                 "Demo key for the local OpenCode proxy — no real key needed."
             )
-        case .deepSeek:
+        case .openAICompatible:
             return pick(
-                "在 platform.deepseek.com 申请 API Key。",
-                "在 platform.deepseek.com 申請 API Key。",
-                "Get an API Key at platform.deepseek.com."
-            )
-        case .openRouter:
-            return pick(
-                "在 openrouter.ai 申请 API Key。",
-                "在 openrouter.ai 申請 API Key。",
-                "Get an API Key at openrouter.ai."
+                "填任意 OpenAI Chat Completions 兼容服务：OpenAI、DeepSeek、通义、智谱、Kimi、Ollama，或 Anthropic/Gemini 的兼容代理。填入地址、模型与密钥即可。",
+                "填任意 OpenAI Chat Completions 相容服務：OpenAI、DeepSeek、通義、智譜、Kimi、Ollama，或 Anthropic/Gemini 的相容代理。填入地址、模型與密鑰即可。",
+                "Any OpenAI Chat Completions-compatible service: OpenAI, DeepSeek, Qwen, GLM, Kimi, Ollama, or an Anthropic/Gemini compatibility proxy. Fill in URL, model and key."
             )
         }
     }

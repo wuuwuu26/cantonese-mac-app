@@ -4,35 +4,34 @@ import Testing
 
 @Suite("AIProviderTests")
 struct AIProviderTests {
-    @Test("presets use HTTPS for public providers and a real model name")
-    func presetsAreUsable() {
-        #expect(AIProvider.deepSeek.baseURL.hasPrefix("https://"))
-        #expect(AIProvider.deepSeek.baseURL.contains("deepseek.com"))
-        #expect(AIProvider.deepSeek.model == "deepseek-chat")
-
-        #expect(AIProvider.openRouter.baseURL.hasPrefix("https://"))
-        #expect(AIProvider.openRouter.baseURL.contains("openrouter"))
-        #expect(AIProvider.openRouter.model == "deepseek/deepseek-chat")
-
+    @Test("only two unified presets exist")
+    func twoPresets() {
+        #expect(AIProvider.allCases.count == 2)
+        #expect(Set(AIProvider.allCases.map(\.id)).count == 2)
         #expect(AIProvider.localProxy.baseURL.contains("127.0.0.1"))
         #expect(AIProvider.localProxy.model == "LOCAL_PROXY_MODEL")
     }
 
-    @Test("all presets are distinct and have key hints")
-    func presetsAreDistinct() {
-        #expect(Set(AIProvider.allCases.map(\.baseURL)).count == AIProvider.allCases.count)
-        for provider in AIProvider.allCases {
-            #expect(!provider.keyHint.isEmpty)
-            #expect(!provider.id.isEmpty)
+    @Test("custom preset starts empty and is localized in all languages")
+    func customPreset() {
+        #expect(AIProvider.openAICompatible.baseURL.isEmpty)
+        #expect(AIProvider.openAICompatible.model.isEmpty)
+        for language in AppLanguage.allCases {
+            let s = Strings(language: language)
+            #expect(!s.settingsProviderName(.openAICompatible).isEmpty)
+            #expect(s.settingsProviderHint(.openAICompatible).contains("Chat Completions")
+                    || s.settingsProviderHint(.openAICompatible).contains("兼容")
+                    || s.settingsProviderHint(.openAICompatible).contains("相容"))
         }
     }
 
-    @Test("match resolves known hosts and falls back to local proxy")
-    func matchResolvesKnownHosts() {
-        #expect(AIProvider.match(baseURL: "https://api.deepseek.com/v1") == .deepSeek)
-        #expect(AIProvider.match(baseURL: "https://openrouter.ai/api/v1/") == .openRouter)
+    @Test("match maps local addresses to localProxy and everything else to custom")
+    func matchResolves() {
         #expect(AIProvider.match(baseURL: "http://LOCAL_PROXY_URL/v1") == .localProxy)
         #expect(AIProvider.match(baseURL: "http://localhost:8786/v1") == .localProxy)
-        #expect(AIProvider.match(baseURL: "https://custom.example.com/v1") == .localProxy)
+        #expect(AIProvider.match(baseURL: "https://api.openai.com/v1") == .openAICompatible)
+        #expect(AIProvider.match(baseURL: "https://api.deepseek.com/v1") == .openAICompatible)
+        #expect(AIProvider.match(baseURL: "https://api.anthropic.com/v1") == .openAICompatible)
+        #expect(AIProvider.match(baseURL: "http://localhost:11434/v1") == .openAICompatible)
     }
 }

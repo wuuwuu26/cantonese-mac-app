@@ -64,13 +64,12 @@ swift test
 
 ## AI 配置说明
 
-打开「设置」面板即可选择服务商，预设会自动填好服务地址和模型，你只需粘贴自己的 API Key：
+App 统一使用 **OpenAI Chat Completions** 协议，设置面板只有两个选项，简洁且覆盖所有服务：
 
-- **DeepSeek 官方**（推荐）：地址 `https://api.deepseek.com/v1`，模型 `deepseek-chat`，key 在 platform.deepseek.com 申请。
-- **OpenRouter**：地址 `https://openrouter.ai/api/v1`，模型 `deepseek/deepseek-chat`，key 在 openrouter.ai 申请。
-- **本机代理**：地址 `http://LOCAL_PROXY_URL/v1`，模型 `LOCAL_PROXY_MODEL`，使用本机 OpenCode 的演示 key。
+- **本机代理**：`http://LOCAL_PROXY_URL/v1` + `LOCAL_PROXY_MODEL`，使用本机 OpenCode 演示 key，零成本开箱即用。
+- **OpenAI 兼容（自定义）**：填入任意兼容 Chat Completions 的服务地址、模型与密钥即可，例如 OpenAI、DeepSeek、通义千问、智谱 GLM、Kimi、硅基流动、Groq、本地 Ollama，以及 **Anthropic / Gemini 的 OpenAI 兼容代理**（Anthropic 原生 Messages API 与 Gemini generateContent 为私有格式，需经兼容代理转发）。
 
-任何 OpenAI 兼容服务都可通过手动修改「服务地址 / 模型 / 密钥」三项接入。设置保存到 `UserDefaults`，AI 伴学下次请求即生效；连接失败时会显示友好提示，不影响其他功能。
+设置保存到 `UserDefaults`，AI 伴学下次请求即生效；连接失败时会显示友好提示，不影响其他功能。
 
 默认配置为**本机演示用**：
 
