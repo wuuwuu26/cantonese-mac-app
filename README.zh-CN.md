@@ -24,14 +24,22 @@
 
 ---
 
-## 界面与配图
+## 界面截图
 
 <p align="center">
-  <img src="docs/images/scenario-cafe.jpg" alt="茶餐厅场景插画" width="30%" />
-  <img src="docs/images/scenario-metro.jpg" alt="搭地铁场景插画" width="30%" />
-  <img src="docs/images/scenario-cinema.jpg" alt="睇戏场景插画" width="30%" />
+  <img src="docs/images/screenshot-word-card.jpg" alt="词卡界面" width="100%" />
 </p>
-<p align="center"><em>随 App 打包的原创场景插画（6 个场景 + 400 张词卡配图）。</em></p>
+<p align="center"><em>词卡：插画、粤拼开关、神经发音、AI 讲解、三态掌握度。</em></p>
+
+<p align="center">
+  <img src="docs/images/screenshot-scenarios.jpg" alt="场景对话界面" width="100%" />
+</p>
+<p align="center"><em>场景对话：茶餐厅插画与逐句粤拼、发音按钮。</em></p>
+
+<p align="center">
+  <img src="docs/images/screenshot-ai-tutor.jpg" alt="AI 伴学界面" width="100%" />
+</p>
+<p align="center"><em>AI 伴学：用你选择的语言讲解、聊天与动态出题。</em></p>
 
 ---
 

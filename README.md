@@ -27,11 +27,19 @@ The core study loop is deliberately lightweight and completely offline: flashcar
 ## Screenshots
 
 <p align="center">
-  <img src="docs/images/scenario-cafe.jpg" alt="Cha Chaan Teng scenario illustration" width="30%" />
-  <img src="docs/images/scenario-metro.jpg" alt="MTR scenario illustration" width="30%" />
-  <img src="docs/images/scenario-cinema.jpg" alt="Cinema scenario illustration" width="30%" />
+  <img src="docs/images/screenshot-word-card.jpg" alt="Word card with illustration, Jyutping and audio" width="100%" />
 </p>
-<p align="center"><em>Original scenario illustrations bundled with the app (6 scenes, 400 word-card illustrations).</em></p>
+<p align="center"><em>Word card — illustration, Jyutping toggle, neural pronunciation, AI explain, mastery buttons.</em></p>
+
+<p align="center">
+  <img src="docs/images/screenshot-scenarios.jpg" alt="Scenario dialogue view with Cha Chaan Teng illustration" width="100%" />
+</p>
+<p align="center"><em>Scenario dialogue — illustrated Cha Chaan Teng scene with per-line Jyutping and audio.</em></p>
+
+<p align="center">
+  <img src="docs/images/screenshot-ai-tutor.jpg" alt="AI study companion chat" width="100%" />
+</p>
+<p align="center"><em>AI study companion — explanations, chat and dynamic questions in your chosen language.</em></p>
 
 ---
 
