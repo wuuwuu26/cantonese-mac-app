@@ -106,13 +106,21 @@ public final class AITutor {
     // MARK: - Internals
 
     private func complete(userContent: String, language: AppLanguage) async -> Result<String, AITutorError> {
-        let endpoint = config.baseURL.hasSuffix("/")
-            ? config.baseURL + "chat/completions"
-            : config.baseURL + "/chat/completions"
-        guard let url = URL(string: endpoint) else {
+        let base = config.baseURL.hasSuffix("/") ? String(config.baseURL.dropLast()) : config.baseURL
+        // Anthropic's native Messages API uses its own protocol; every other
+        // endpoint uses OpenAI-compatible Chat Completions.
+        if base.lowercased().contains("anthropic.com") {
+            return await completeAnthropic(userContent: userContent, language: language, base: base)
+        }
+        return await completeOpenAI(userContent: userContent, language: language, base: base)
+    }
+
+    // MARK: - OpenAI-compatible Chat Completions
+
+    private func completeOpenAI(userContent: String, language: AppLanguage, base: String) async -> Result<String, AITutorError> {
+        guard let url = URL(string: base + "/chat/completions") else {
             return .failure(.endpointUnavailable)
         }
-
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -131,7 +139,7 @@ public final class AITutor {
             let (data, response) = try await session.data(for: request)
             guard let http = response as? HTTPURLResponse,
                   (200..<300).contains(http.statusCode),
-                  let content = Self.parseContent(data) else {
+                  let content = Self.parseOpenAIContent(data) else {
                 return .failure(.endpointUnavailable)
             }
             return .success(content)
@@ -141,7 +149,7 @@ public final class AITutor {
     }
 
     /// Extracts `choices[0].message.content` from a Chat Completions payload.
-    private static func parseContent(_ data: Data) -> String? {
+    private static func parseOpenAIContent(_ data: Data) -> String? {
         guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let choices = json["choices"] as? [[String: Any]],
               let first = choices.first,
@@ -150,5 +158,49 @@ public final class AITutor {
             return nil
         }
         return content
+    }
+
+    // MARK: - Anthropic Messages API
+
+    private func completeAnthropic(userContent: String, language: AppLanguage, base: String) async -> Result<String, AITutorError> {
+        guard let url = URL(string: base + "/messages") else {
+            return .failure(.endpointUnavailable)
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue(config.apiKey, forHTTPHeaderField: "x-api-key")
+        request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
+
+        let body: [String: Any] = [
+            "model": config.model,
+            "max_tokens": 1024,
+            "system": Self.systemPrompt(for: language),
+            "messages": [["role": "user", "content": userContent]],
+        ]
+        request.httpBody = try? JSONSerialization.data(withJSONObject: body)
+
+        do {
+            let (data, response) = try await session.data(for: request)
+            guard let http = response as? HTTPURLResponse,
+                  (200..<300).contains(http.statusCode),
+                  let content = Self.parseAnthropicContent(data) else {
+                return .failure(.endpointUnavailable)
+            }
+            return .success(content)
+        } catch {
+            return .failure(.endpointUnavailable)
+        }
+    }
+
+    /// Extracts text blocks from an Anthropic Messages response.
+    private static func parseAnthropicContent(_ data: Data) -> String? {
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let blocks = json["content"] as? [[String: Any]] else {
+            return nil
+        }
+        let texts = blocks.compactMap { $0["type"] as? String == "text" ? $0["text"] as? String : nil }
+        let joined = texts.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+        return joined.isEmpty ? nil : joined
     }
 }

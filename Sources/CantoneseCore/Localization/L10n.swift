@@ -325,6 +325,7 @@ public struct Strings {
     public func settingsProviderName(_ provider: AIProvider) -> String {
         switch provider {
         case .localProxy:       return pick("本机代理", "本機代理", "Local Proxy")
+        case .anthropic:        return "Anthropic Claude"
         case .openAICompatible: return pick("OpenAI 兼容（自定义）", "OpenAI 相容（自訂）", "OpenAI-Compatible (Custom)")
         }
     }
@@ -338,6 +339,12 @@ public struct Strings {
                 "本机 OpenCode 代理的演示 key，无需真实密钥。",
                 "本機 OpenCode 代理的演示 key，無需真實密鑰。",
                 "Demo key for the local OpenCode proxy — no real key needed."
+            )
+        case .anthropic:
+            return pick(
+                "原生 Messages API，在 console.anthropic.com 申请 API Key。默认使用 Claude 3.5 Haiku，可在下方改模型。",
+                "原生 Messages API，在 console.anthropic.com 申請 API Key。預設使用 Claude 3.5 Haiku，可在下方改模型。",
+                "Native Messages API. Get an API Key at console.anthropic.com. Defaults to Claude 3.5 Haiku; change the model below."
             )
         case .openAICompatible:
             return pick(

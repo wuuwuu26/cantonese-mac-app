@@ -4,12 +4,13 @@ import Testing
 
 @Suite("AIProviderTests")
 struct AIProviderTests {
-    @Test("only two unified presets exist")
-    func twoPresets() {
-        #expect(AIProvider.allCases.count == 2)
-        #expect(Set(AIProvider.allCases.map(\.id)).count == 2)
+    @Test("three unified presets exist")
+    func threePresets() {
+        #expect(AIProvider.allCases.count == 3)
+        #expect(Set(AIProvider.allCases.map(\.id)).count == 3)
         #expect(AIProvider.localProxy.baseURL.contains("127.0.0.1"))
         #expect(AIProvider.localProxy.model == "LOCAL_PROXY_MODEL")
+        #expect(AIProvider.anthropic.baseURL.contains("anthropic.com"))
     }
 
     @Test("custom preset starts empty and is localized in all languages")
@@ -31,7 +32,7 @@ struct AIProviderTests {
         #expect(AIProvider.match(baseURL: "http://localhost:8786/v1") == .localProxy)
         #expect(AIProvider.match(baseURL: "https://api.openai.com/v1") == .openAICompatible)
         #expect(AIProvider.match(baseURL: "https://api.deepseek.com/v1") == .openAICompatible)
-        #expect(AIProvider.match(baseURL: "https://api.anthropic.com/v1") == .openAICompatible)
+        #expect(AIProvider.match(baseURL: "https://api.anthropic.com/v1") == .anthropic)
         #expect(AIProvider.match(baseURL: "http://localhost:11434/v1") == .openAICompatible)
     }
 }

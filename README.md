@@ -64,10 +64,11 @@ swift test
 
 ## AI 配置说明
 
-App 统一使用 **OpenAI Chat Completions** 协议，设置面板只有两个选项，简洁且覆盖所有服务：
+设置面板提供 3 个精简选项，覆盖主流服务：
 
 - **本机代理**：`http://LOCAL_PROXY_URL/v1` + `LOCAL_PROXY_MODEL`，使用本机 OpenCode 演示 key，零成本开箱即用。
-- **OpenAI 兼容（自定义）**：填入任意兼容 Chat Completions 的服务地址、模型与密钥即可，例如 OpenAI、DeepSeek、通义千问、智谱 GLM、Kimi、硅基流动、Groq、本地 Ollama，以及 **Anthropic / Gemini 的 OpenAI 兼容代理**（Anthropic 原生 Messages API 与 Gemini generateContent 为私有格式，需经兼容代理转发）。
+- **Anthropic Claude**：原生 **Messages API**（`https://api.anthropic.com/v1/messages`，`x-api-key` + `anthropic-version`），默认 `claude-3-5-haiku-latest`，在 console.anthropic.com 申请 key。
+- **OpenAI 兼容（自定义）**：填入任意兼容 Chat Completions 的服务地址、模型与密钥即可，例如 OpenAI、DeepSeek、通义千问、智谱 GLM、Kimi、硅基流动、Groq、本地 Ollama，以及 Gemini 的兼容代理。
 
 设置保存到 `UserDefaults`，AI 伴学下次请求即生效；连接失败时会显示友好提示，不影响其他功能。
 
