@@ -94,7 +94,7 @@ cat > "$CONTENTS/Info.plist" <<EOF
     <key>CFBundleName</key>
     <string>$APP_NAME</string>
     <key>CFBundleDisplayName</key>
-    <string>粤语学习</string>
+    <string>粤学粤爱</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon.icns</string>
     <key>CFBundleExecutable</key>

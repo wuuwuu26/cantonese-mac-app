@@ -1,4 +1,4 @@
-# 粤语学习 App · 配图生成指南
+# 粤学粤爱 · 配图生成指南
 
 这份文档帮你在 **Windows 上用任意 AI 生图工具**（如通义万相、豆包、Midjourney、DALL·E、Stable Diffusion、文心一格等）生成配图，然后传给我放进 App。
 

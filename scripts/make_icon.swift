@@ -67,20 +67,24 @@ ctx.addArc(center: sealCenter, radius: sealR, startAngle: 0, endAngle: .pi*2, cl
 ctx.setFillColor(rgb(46, 160, 132))
 ctx.fillPath()
 
-// Draw a stylized wave / "Yue" motif inside the seal: three curved lines
-ctx.setStrokeColor(rgb(255, 248, 236))
-ctx.setLineWidth(size * 0.032)
-ctx.setLineCap(.round)
-for i in -1...1 {
-    let y = sealCenter.y + CGFloat(i) * size * 0.062
-    let p = CGMutablePath()
-    p.move(to: CGPoint(x: sealCenter.x - sealR*0.52, y: y))
-    p.addCurve(to: CGPoint(x: sealCenter.x + sealR*0.52, y: y),
-               control1: CGPoint(x: sealCenter.x - sealR*0.18, y: y + size*0.032),
-               control2: CGPoint(x: sealCenter.x + sealR*0.18, y: y - size*0.032))
-    ctx.addPath(p)
-    ctx.strokePath()
-}
+// Draw a serif "粤" character inside the jade seal using Songti SC (STSong).
+let serifFont = NSFont(name: "Songti SC", size: sealR * 1.55)
+    ?? NSFont(name: "STSong", size: sealR * 1.55)
+    ?? NSFont.systemFont(ofSize: sealR * 1.55)
+let attributes: [NSAttributedString.Key: Any] = [
+    .font: serifFont,
+    .foregroundColor: NSColor(red: 255/255, green: 248/255, blue: 236/255, alpha: 1),
+]
+let glyph = NSAttributedString(string: "粤", attributes: attributes)
+let glyphSize = glyph.size()
+let glyphOrigin = CGPoint(x: sealCenter.x - glyphSize.width / 2,
+                          y: sealCenter.y - glyphSize.height / 2)
+// NSString/NSAttributedString draw in AppKit coordinates (origin bottom-left),
+// which matches our CGContext here (no flip applied).
+NSGraphicsContext.saveGraphicsState()
+NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
+glyph.draw(at: glyphOrigin)
+NSGraphicsContext.restoreGraphicsState()
 
 // Render image
 guard let cgImage = ctx.makeImage() else { fatalError("failed to make image") }
