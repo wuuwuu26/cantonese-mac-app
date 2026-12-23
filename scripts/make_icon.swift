@@ -45,15 +45,15 @@ ctx.drawRadialGradient(glow, startCenter: CGPoint(x: size*0.28, y: size*0.78), s
                        endCenter: CGPoint(x: size*0.28, y: size*0.78), endRadius: size*0.7, options: [])
 
 // Cream speech bubble
-let bubbleRect = CGRect(x: size*0.16, y: size*0.26, width: size*0.68, height: size*0.48)
+let bubbleRect = CGRect(x: size*0.12, y: size*0.22, width: size*0.76, height: size*0.56)
 let bubbleR: CGFloat = size*0.13
 let bubblePath = CGMutablePath()
 bubblePath.addRoundedRect(in: bubbleRect, cornerWidth: bubbleR, cornerHeight: bubbleR)
 // Tail at bottom-left
 let tail = CGMutablePath()
-tail.move(to: CGPoint(x: size*0.30, y: size*0.28))
-tail.addLine(to: CGPoint(x: size*0.20, y: size*0.14))
-tail.addLine(to: CGPoint(x: size*0.44, y: size*0.28))
+tail.move(to: CGPoint(x: size*0.28, y: size*0.24))
+tail.addLine(to: CGPoint(x: size*0.17, y: size*0.10))
+tail.addLine(to: CGPoint(x: size*0.44, y: size*0.24))
 tail.closeSubpath()
 bubblePath.addPath(tail)
 ctx.addPath(bubblePath)
@@ -62,7 +62,7 @@ ctx.fillPath()
 
 // Draw a large black serif "粤" character centered inside the cream bubble.
 let glyphCenter = CGPoint(x: size*0.50, y: size*0.515)
-let glyphPointSize = size * 0.46
+let glyphPointSize = size * 0.50
 let serifFont = NSFont(name: "Songti SC", size: glyphPointSize)
     ?? NSFont(name: "STSong", size: glyphPointSize)
     ?? NSFont.systemFont(ofSize: glyphPointSize)
